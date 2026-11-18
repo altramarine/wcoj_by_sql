@@ -1,0 +1,39 @@
+{
+  "timed_executions": 48,
+  "warmup_executions": 16,
+  "all_counts_match": true,
+  "validation_full_tuple_checks": 348,
+  "validation_mismatches": 0,
+  "saved_measured_sql_hashes_match": true,
+  "current_generator_reproduces_measured_sql": true,
+  "identical_sql_aliases_checked": true,
+  "measured_source_snapshots": [
+    {
+      "measured_source": "test_5cycle/free_join/benchmark.py",
+      "sha256": "0244e775922fccee9029dd09a868bfe638b0be5a9a4fa2260ca945aaad4ce4e7",
+      "snapshot_matches": true
+    },
+    {
+      "measured_source": "test_5cycle/free_join/plans.py",
+      "sha256": "96826d7d5e65896910cbdd926348d24d1fa268f887f21fbf668cdc930e839bb9",
+      "snapshot_matches": true
+    },
+    {
+      "measured_source": "test_5cycle/free_join/rewrite.py",
+      "sha256": "e4488d83878ad41b65a4daf5f9f72629afd21abb7b40e78ece1f85e67d1337f5",
+      "snapshot_matches": true
+    },
+    {
+      "measured_source": "test_5cycle/free_join/blocked.py",
+      "sha256": "2a2adeb6ba947e417ecb4caaf7457b7892a0454f2070a5931a972f87e49563a0",
+      "snapshot_matches": true
+    },
+    {
+      "measured_source": "test_5cycle/upstream_benchmark.py",
+      "sha256": "e143c99257769de63fd70dd83550fc40c2992f4d482a245bdec38167d338d696",
+      "snapshot_matches": true
+    }
+  ],
+  "ablation_source_snapshot_matches": true,
+  "note": "Source snapshots preserve the measured versions; current rewrite.py additionally rejects case-only variable collisions. Generated SQL is byte-identical."
+}

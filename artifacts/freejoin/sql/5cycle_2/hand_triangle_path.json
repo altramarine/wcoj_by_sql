@@ -1,0 +1,397 @@
+{
+  "algorithm": "Free Join logical nodes / SQL prefix-probe simulation",
+  "paper": "https://arxiv.org/html/2301.10841",
+  "physical_limitations": [
+    "fixed covers",
+    "no COLT",
+    "no lazy trie",
+    "no native multiway operator",
+    "no WCOJ runtime guarantee"
+  ],
+  "planning_statistics": "none",
+  "assume_set_input": true,
+  "node_materialization": "inline",
+  "share_prefixes": true,
+  "plan": {
+    "atoms": [
+      {
+        "name": "left",
+        "table": "fj_triangle",
+        "variables": [
+          "a",
+          "b",
+          "c"
+        ],
+        "columns": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      {
+        "name": "right",
+        "table": "fj_triangle",
+        "variables": [
+          "b",
+          "c",
+          "d"
+        ],
+        "columns": [
+          "x",
+          "y",
+          "z"
+        ]
+      },
+      {
+        "name": "tail",
+        "table": "fj_path",
+        "variables": [
+          "d",
+          "e",
+          "a"
+        ],
+        "columns": [
+          "x",
+          "y",
+          "z"
+        ]
+      }
+    ],
+    "nodes": [
+      [
+        {
+          "atom": "left",
+          "variables": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "atom": "right",
+          "variables": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "atom": "tail",
+          "variables": [
+            "a"
+          ]
+        }
+      ],
+      [
+        {
+          "atom": "right",
+          "variables": [
+            "d"
+          ]
+        },
+        {
+          "atom": "tail",
+          "variables": [
+            "d"
+          ]
+        }
+      ],
+      [
+        {
+          "atom": "tail",
+          "variables": [
+            "e"
+          ]
+        }
+      ]
+    ],
+    "output": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ]
+  },
+  "prefixes": [
+    {
+      "node": 0,
+      "atom": "left",
+      "subatom": [
+        "a",
+        "b",
+        "c"
+      ],
+      "cumulative_variables": [
+        "a",
+        "b",
+        "c"
+      ],
+      "positions": [
+        0,
+        1,
+        2
+      ],
+      "source_table": "fj_triangle",
+      "source_columns": [
+        "x",
+        "y",
+        "z"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_input_0"
+    },
+    {
+      "node": 0,
+      "atom": "right",
+      "subatom": [
+        "b",
+        "c"
+      ],
+      "cumulative_variables": [
+        "b",
+        "c"
+      ],
+      "positions": [
+        0,
+        1
+      ],
+      "source_table": "fj_triangle",
+      "source_columns": [
+        "x",
+        "y",
+        "z"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_prefix_0"
+    },
+    {
+      "node": 0,
+      "atom": "tail",
+      "subatom": [
+        "a"
+      ],
+      "cumulative_variables": [
+        "a"
+      ],
+      "positions": [
+        2
+      ],
+      "source_table": "fj_path",
+      "source_columns": [
+        "x",
+        "y",
+        "z"
+      ],
+      "producer": "fj_input_1",
+      "sql_relation": "fj_prefix_1"
+    },
+    {
+      "node": 1,
+      "atom": "right",
+      "subatom": [
+        "d"
+      ],
+      "cumulative_variables": [
+        "b",
+        "c",
+        "d"
+      ],
+      "positions": [
+        0,
+        1,
+        2
+      ],
+      "source_table": "fj_triangle",
+      "source_columns": [
+        "x",
+        "y",
+        "z"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_input_0"
+    },
+    {
+      "node": 1,
+      "atom": "tail",
+      "subatom": [
+        "d"
+      ],
+      "cumulative_variables": [
+        "d",
+        "a"
+      ],
+      "positions": [
+        0,
+        2
+      ],
+      "source_table": "fj_path",
+      "source_columns": [
+        "x",
+        "y",
+        "z"
+      ],
+      "producer": "fj_input_1",
+      "sql_relation": "fj_prefix_2"
+    },
+    {
+      "node": 2,
+      "atom": "tail",
+      "subatom": [
+        "e"
+      ],
+      "cumulative_variables": [
+        "d",
+        "e",
+        "a"
+      ],
+      "positions": [
+        0,
+        1,
+        2
+      ],
+      "source_table": "fj_path",
+      "source_columns": [
+        "x",
+        "y",
+        "z"
+      ],
+      "producer": "fj_input_1",
+      "sql_relation": "fj_input_1"
+    }
+  ],
+  "nodes": [
+    {
+      "node": 0,
+      "cover": "left",
+      "variables": [
+        "a",
+        "b",
+        "c"
+      ],
+      "operators": [
+        {
+          "atom": "left",
+          "operator": "SCAN",
+          "prefix_relation": "fj_input_0",
+          "introduced": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "atom": "right",
+          "operator": "SEMI",
+          "prefix_relation": "fj_prefix_0",
+          "introduced": []
+        },
+        {
+          "atom": "tail",
+          "operator": "SEMI",
+          "prefix_relation": "fj_prefix_1",
+          "introduced": []
+        }
+      ],
+      "sql_relation": "fj_node_0"
+    },
+    {
+      "node": 1,
+      "cover": "right",
+      "variables": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "operators": [
+        {
+          "atom": "right",
+          "operator": "INNER",
+          "prefix_relation": "fj_input_0",
+          "introduced": [
+            "d"
+          ]
+        },
+        {
+          "atom": "tail",
+          "operator": "SEMI",
+          "prefix_relation": "fj_prefix_2",
+          "introduced": []
+        }
+      ],
+      "sql_relation": "fj_node_1"
+    },
+    {
+      "node": 2,
+      "cover": "tail",
+      "variables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "operators": [
+        {
+          "atom": "tail",
+          "operator": "INNER",
+          "prefix_relation": "fj_input_1",
+          "introduced": [
+            "e"
+          ]
+        }
+      ],
+      "sql_relation": "fj_node_2"
+    }
+  ],
+  "projection_policy": "proper cumulative prefixes DISTINCT; full producers set-valued",
+  "sharing_policy": "left/right are aliases of the identical complete triangle producer with explicit column rebinding",
+  "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f",
+  "original_query": [
+    "ab",
+    "bc",
+    "cd",
+    "de",
+    "ea",
+    "ac",
+    "bd"
+  ],
+  "prejoins": {
+    "fj_triangle": {
+      "rule": "T(x,y,z) :- E(x,y),E(y,z),E(x,z)",
+      "retains": [
+        "x",
+        "y",
+        "z"
+      ],
+      "calls": {
+        "left": [
+          "a",
+          "b",
+          "c"
+        ],
+        "right": [
+          "b",
+          "c",
+          "d"
+        ]
+      }
+    },
+    "fj_path": {
+      "rule": "P(x,y,z) :- E(x,y),E(y,z)",
+      "retains": [
+        "x",
+        "y",
+        "z"
+      ],
+      "calls": {
+        "tail": [
+          "d",
+          "e",
+          "a"
+        ]
+      }
+    }
+  },
+  "input_set_proof": "raw R deduplicated; full prejoin witnesses retained; duplicate bc constraint idempotent"
+}

@@ -1,0 +1,618 @@
+{
+  "algorithm": "Free Join logical nodes / SQL prefix-probe simulation",
+  "paper": "https://arxiv.org/html/2301.10841",
+  "physical_limitations": [
+    "fixed covers",
+    "no COLT",
+    "no lazy trie",
+    "no native multiway operator",
+    "no WCOJ runtime guarantee"
+  ],
+  "planning_statistics": "none",
+  "assume_set_input": false,
+  "node_materialization": "inline",
+  "share_prefixes": true,
+  "plan": {
+    "atoms": [
+      {
+        "name": "ab",
+        "table": "R",
+        "variables": [
+          "a",
+          "b"
+        ],
+        "columns": [
+          "col0",
+          "col1"
+        ]
+      },
+      {
+        "name": "bc",
+        "table": "R",
+        "variables": [
+          "b",
+          "c"
+        ],
+        "columns": [
+          "col0",
+          "col1"
+        ]
+      },
+      {
+        "name": "cd",
+        "table": "R",
+        "variables": [
+          "c",
+          "d"
+        ],
+        "columns": [
+          "col0",
+          "col1"
+        ]
+      },
+      {
+        "name": "de",
+        "table": "R",
+        "variables": [
+          "d",
+          "e"
+        ],
+        "columns": [
+          "col0",
+          "col1"
+        ]
+      },
+      {
+        "name": "ea",
+        "table": "R",
+        "variables": [
+          "e",
+          "a"
+        ],
+        "columns": [
+          "col0",
+          "col1"
+        ]
+      },
+      {
+        "name": "ac",
+        "table": "R",
+        "variables": [
+          "a",
+          "c"
+        ],
+        "columns": [
+          "col0",
+          "col1"
+        ]
+      },
+      {
+        "name": "bd",
+        "table": "R",
+        "variables": [
+          "b",
+          "d"
+        ],
+        "columns": [
+          "col0",
+          "col1"
+        ]
+      }
+    ],
+    "nodes": [
+      [
+        {
+          "atom": "ab",
+          "variables": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "atom": "bc",
+          "variables": [
+            "b"
+          ]
+        },
+        {
+          "atom": "ea",
+          "variables": [
+            "a"
+          ]
+        },
+        {
+          "atom": "ac",
+          "variables": [
+            "a"
+          ]
+        },
+        {
+          "atom": "bd",
+          "variables": [
+            "b"
+          ]
+        }
+      ],
+      [
+        {
+          "atom": "bc",
+          "variables": [
+            "c"
+          ]
+        },
+        {
+          "atom": "ac",
+          "variables": [
+            "c"
+          ]
+        },
+        {
+          "atom": "cd",
+          "variables": [
+            "c"
+          ]
+        }
+      ],
+      [
+        {
+          "atom": "cd",
+          "variables": [
+            "d"
+          ]
+        },
+        {
+          "atom": "bd",
+          "variables": [
+            "d"
+          ]
+        },
+        {
+          "atom": "de",
+          "variables": [
+            "d"
+          ]
+        }
+      ],
+      [
+        {
+          "atom": "de",
+          "variables": [
+            "e"
+          ]
+        },
+        {
+          "atom": "ea",
+          "variables": [
+            "e"
+          ]
+        }
+      ]
+    ],
+    "output": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ]
+  },
+  "prefixes": [
+    {
+      "node": 0,
+      "atom": "ab",
+      "subatom": [
+        "a",
+        "b"
+      ],
+      "cumulative_variables": [
+        "a",
+        "b"
+      ],
+      "positions": [
+        0,
+        1
+      ],
+      "source_table": "R",
+      "source_columns": [
+        "col0",
+        "col1"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_input_0"
+    },
+    {
+      "node": 0,
+      "atom": "bc",
+      "subatom": [
+        "b"
+      ],
+      "cumulative_variables": [
+        "b"
+      ],
+      "positions": [
+        0
+      ],
+      "source_table": "R",
+      "source_columns": [
+        "col0",
+        "col1"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_prefix_0"
+    },
+    {
+      "node": 0,
+      "atom": "ea",
+      "subatom": [
+        "a"
+      ],
+      "cumulative_variables": [
+        "a"
+      ],
+      "positions": [
+        1
+      ],
+      "source_table": "R",
+      "source_columns": [
+        "col0",
+        "col1"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_prefix_1"
+    },
+    {
+      "node": 0,
+      "atom": "ac",
+      "subatom": [
+        "a"
+      ],
+      "cumulative_variables": [
+        "a"
+      ],
+      "positions": [
+        0
+      ],
+      "source_table": "R",
+      "source_columns": [
+        "col0",
+        "col1"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_prefix_0"
+    },
+    {
+      "node": 0,
+      "atom": "bd",
+      "subatom": [
+        "b"
+      ],
+      "cumulative_variables": [
+        "b"
+      ],
+      "positions": [
+        0
+      ],
+      "source_table": "R",
+      "source_columns": [
+        "col0",
+        "col1"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_prefix_0"
+    },
+    {
+      "node": 1,
+      "atom": "bc",
+      "subatom": [
+        "c"
+      ],
+      "cumulative_variables": [
+        "b",
+        "c"
+      ],
+      "positions": [
+        0,
+        1
+      ],
+      "source_table": "R",
+      "source_columns": [
+        "col0",
+        "col1"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_input_0"
+    },
+    {
+      "node": 1,
+      "atom": "ac",
+      "subatom": [
+        "c"
+      ],
+      "cumulative_variables": [
+        "a",
+        "c"
+      ],
+      "positions": [
+        0,
+        1
+      ],
+      "source_table": "R",
+      "source_columns": [
+        "col0",
+        "col1"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_input_0"
+    },
+    {
+      "node": 1,
+      "atom": "cd",
+      "subatom": [
+        "c"
+      ],
+      "cumulative_variables": [
+        "c"
+      ],
+      "positions": [
+        0
+      ],
+      "source_table": "R",
+      "source_columns": [
+        "col0",
+        "col1"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_prefix_0"
+    },
+    {
+      "node": 2,
+      "atom": "cd",
+      "subatom": [
+        "d"
+      ],
+      "cumulative_variables": [
+        "c",
+        "d"
+      ],
+      "positions": [
+        0,
+        1
+      ],
+      "source_table": "R",
+      "source_columns": [
+        "col0",
+        "col1"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_input_0"
+    },
+    {
+      "node": 2,
+      "atom": "bd",
+      "subatom": [
+        "d"
+      ],
+      "cumulative_variables": [
+        "b",
+        "d"
+      ],
+      "positions": [
+        0,
+        1
+      ],
+      "source_table": "R",
+      "source_columns": [
+        "col0",
+        "col1"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_input_0"
+    },
+    {
+      "node": 2,
+      "atom": "de",
+      "subatom": [
+        "d"
+      ],
+      "cumulative_variables": [
+        "d"
+      ],
+      "positions": [
+        0
+      ],
+      "source_table": "R",
+      "source_columns": [
+        "col0",
+        "col1"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_prefix_0"
+    },
+    {
+      "node": 3,
+      "atom": "de",
+      "subatom": [
+        "e"
+      ],
+      "cumulative_variables": [
+        "d",
+        "e"
+      ],
+      "positions": [
+        0,
+        1
+      ],
+      "source_table": "R",
+      "source_columns": [
+        "col0",
+        "col1"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_input_0"
+    },
+    {
+      "node": 3,
+      "atom": "ea",
+      "subatom": [
+        "e"
+      ],
+      "cumulative_variables": [
+        "e",
+        "a"
+      ],
+      "positions": [
+        0,
+        1
+      ],
+      "source_table": "R",
+      "source_columns": [
+        "col0",
+        "col1"
+      ],
+      "producer": "fj_input_0",
+      "sql_relation": "fj_input_0"
+    }
+  ],
+  "nodes": [
+    {
+      "node": 0,
+      "cover": "ab",
+      "variables": [
+        "a",
+        "b"
+      ],
+      "operators": [
+        {
+          "atom": "ab",
+          "operator": "SCAN",
+          "prefix_relation": "fj_input_0",
+          "introduced": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "atom": "bc",
+          "operator": "SEMI",
+          "prefix_relation": "fj_prefix_0",
+          "introduced": []
+        },
+        {
+          "atom": "ea",
+          "operator": "SEMI",
+          "prefix_relation": "fj_prefix_1",
+          "introduced": []
+        },
+        {
+          "atom": "ac",
+          "operator": "SEMI",
+          "prefix_relation": "fj_prefix_0",
+          "introduced": []
+        },
+        {
+          "atom": "bd",
+          "operator": "SEMI",
+          "prefix_relation": "fj_prefix_0",
+          "introduced": []
+        }
+      ],
+      "sql_relation": "fj_node_0"
+    },
+    {
+      "node": 1,
+      "cover": "bc",
+      "variables": [
+        "a",
+        "b",
+        "c"
+      ],
+      "operators": [
+        {
+          "atom": "bc",
+          "operator": "INNER",
+          "prefix_relation": "fj_input_0",
+          "introduced": [
+            "c"
+          ]
+        },
+        {
+          "atom": "ac",
+          "operator": "SEMI",
+          "prefix_relation": "fj_input_0",
+          "introduced": []
+        },
+        {
+          "atom": "cd",
+          "operator": "SEMI",
+          "prefix_relation": "fj_prefix_0",
+          "introduced": []
+        }
+      ],
+      "sql_relation": "fj_node_1"
+    },
+    {
+      "node": 2,
+      "cover": "cd",
+      "variables": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "operators": [
+        {
+          "atom": "cd",
+          "operator": "INNER",
+          "prefix_relation": "fj_input_0",
+          "introduced": [
+            "d"
+          ]
+        },
+        {
+          "atom": "bd",
+          "operator": "SEMI",
+          "prefix_relation": "fj_input_0",
+          "introduced": []
+        },
+        {
+          "atom": "de",
+          "operator": "SEMI",
+          "prefix_relation": "fj_prefix_0",
+          "introduced": []
+        }
+      ],
+      "sql_relation": "fj_node_2"
+    },
+    {
+      "node": 3,
+      "cover": "de",
+      "variables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "operators": [
+        {
+          "atom": "de",
+          "operator": "INNER",
+          "prefix_relation": "fj_input_0",
+          "introduced": [
+            "e"
+          ]
+        },
+        {
+          "atom": "ea",
+          "operator": "SEMI",
+          "prefix_relation": "fj_input_0",
+          "introduced": []
+        }
+      ],
+      "sql_relation": "fj_node_3"
+    }
+  ],
+  "projection_policy": "proper cumulative prefixes DISTINCT; full producers set-valued",
+  "sharing_policy": "same complete unfiltered producer, column order and projected positions",
+  "sql_sha256": "3c4ec3a4cdc3be722d6ce7114c6defc4b08b6e0bda04a91c716077e5db89877f"
+}

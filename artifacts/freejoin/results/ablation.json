@@ -1,0 +1,175 @@
+{
+  "duckdb": "1.3.0",
+  "workers": 64,
+  "memory_limit": "220GB",
+  "spilling": false,
+  "repeat": 3,
+  "warmup": 1,
+  "timeout_seconds": 30,
+  "seed": 314,
+  "source_sha256": "948ce93ac47f3e68b34dfc3c6543d14d3b88553c7b07dee9c3b47c26a0d02192",
+  "timing": "fresh read-only connection per execution; SQL parse, SET/RESET, input dedup, prefix DISTINCT, joins and COUNT included; input loading, connection startup, plan generation excluded",
+  "source_experiment": "results.json",
+  "purpose": "same complete set-valued prejoins; compare presence/absence of prefix projections and probes",
+  "cells": [
+    {
+      "dataset": "amazon",
+      "expected_count": 244606197,
+      "input": {
+        "dataset": "amazon",
+        "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+        "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+        "scale": 1.0,
+        "seed": 42,
+        "flags": [],
+        "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+        "scaling": "unmodified full graph",
+        "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+        "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+        "rows": 3387388,
+        "distinct_edges": 3387388,
+        "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+        "load_seconds": 0.5435968399979174
+      },
+      "plans": {
+        "hand_triangle_path": {
+          "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 1.7094981200061738
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 1.653348019812256
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 1.644040451850742
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 2.302747015375644
+            }
+          ],
+          "median_seconds": 1.653348019812256
+        },
+        "shared_prejoin_binary": {
+          "sql_sha256": "5f93323096be770383dfaaba341d78ac4efb606e897ce6fdb36ce287d1ce9fbe",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 0.9776576892472804
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 0.9456124948337674
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 0.9624038417823613
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 1.1082916962914169
+            }
+          ],
+          "median_seconds": 0.9624038417823613
+        }
+      }
+    },
+    {
+      "dataset": "berkstan",
+      "expected_count": 1127784918,
+      "input": {
+        "dataset": "berkstan",
+        "source": "/data/wcoj_by_sql/datasets/web-BerkStan.csv",
+        "source_sha256": "65269a865a34d83cd74bde7197e1cba83f7f686579bafa93cb8c5ae4a9363883",
+        "scale": 0.3,
+        "seed": 42,
+        "flags": [],
+        "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+        "scaling": "upstream sorted-node shuffle, induced subgraph",
+        "scaler_binary_sha256": "f659d50c5ee078d0717b4ab329ce154d9c6a0eeac6093467fb378ea122f4ad03",
+        "scaler_source_sha256": "ce408e5ac3a7e870f04095e593115392e262a0576573afaef7ae8a58536ad895",
+        "scaler_lock_sha256": "cc73a1648d3d4d072732885840ea7ab72de873d38806c0378e5db751cedc9fa0",
+        "input_csv": "/data/wcoj_by_sql/flowlog_sql/berkstan_scale0.3_seed42.csv",
+        "input_csv_sha256": "c92fcd9b42bbea93817174dc952e1275fd52952d68b46fffffb8ad731ab5dea3",
+        "rows": 690966,
+        "distinct_edges": 690966,
+        "database": "/data/wcoj_by_sql/flowlog_sql/berkstan_scale0.3_seed42.duckdb",
+        "load_seconds": 1.5414120689965785
+      },
+      "plans": {
+        "hand_triangle_path": {
+          "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 0.9994227052666247
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 1.0342517332173884
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 1.0231689983047545
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 1.0277072587050498
+            }
+          ],
+          "median_seconds": 1.0231689983047545
+        },
+        "shared_prejoin_binary": {
+          "sql_sha256": "5f93323096be770383dfaaba341d78ac4efb606e897ce6fdb36ce287d1ce9fbe",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 0.8410757998935878
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 0.8812833288684487
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 0.8468575589358807
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 0.8289411868900061
+            }
+          ],
+          "median_seconds": 0.8468575589358807
+        }
+      }
+    }
+  ]
+}

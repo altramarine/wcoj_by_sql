@@ -1,0 +1,462 @@
+{
+  "duckdb": "1.3.0",
+  "platform": "Linux-5.15.0-187-generic-x86_64-with-glibc2.35",
+  "workers": 64,
+  "repeat": 3,
+  "warmup": 1,
+  "timeout_seconds": 30,
+  "memory_limit": "220GB",
+  "spilling": false,
+  "seed": 42,
+  "analyze": "no explicit ANALYZE; same immutable input caches as upstream_results",
+  "source_sha256": {
+    "test_5cycle/free_join/benchmark.py": "0244e775922fccee9029dd09a868bfe638b0be5a9a4fa2260ca945aaad4ce4e7",
+    "test_5cycle/free_join/plans.py": "96826d7d5e65896910cbdd926348d24d1fa268f887f21fbf668cdc930e839bb9",
+    "test_5cycle/free_join/rewrite.py": "e4488d83878ad41b65a4daf5f9f72629afd21abb7b40e78ece1f85e67d1337f5",
+    "test_5cycle/free_join/blocked.py": "2a2adeb6ba947e417ecb4caaf7457b7892a0454f2070a5931a972f87e49563a0",
+    "test_5cycle/upstream_benchmark.py": "e143c99257769de63fd70dd83550fc40c2992f4d482a245bdec38167d338d696"
+  },
+  "timing": "fresh read-only connection per execution; SQL parse, SET/RESET, input dedup, prefix DISTINCT, joins and COUNT included; input loading, connection startup, plan generation excluded",
+  "selection": "handwritten covers and structural factoring; no EXPLAIN or degree numbers used to plan",
+  "cells": [
+    {
+      "query": "5cycle_2",
+      "dataset": "amazon",
+      "input": {
+        "dataset": "amazon",
+        "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+        "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+        "scale": 1.0,
+        "seed": 42,
+        "flags": [],
+        "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+        "scaling": "unmodified full graph",
+        "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+        "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+        "rows": 3387388,
+        "distinct_edges": 3387388,
+        "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+        "load_seconds": 0.5435968399979174
+      },
+      "expected_count": 244606197,
+      "equivalent_sql_aliases": {
+        "factored_binary": "from_binary"
+      },
+      "plans": {
+        "hand_cd": {
+          "sql_sha256": "3c4ec3a4cdc3be722d6ce7114c6defc4b08b6e0bda04a91c716077e5db89877f",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 2.8080945960246027,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 2.8547325022518635,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 2.5915772798471153,
+              "matches": true
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 2.452819170895964,
+              "matches": true
+            }
+          ],
+          "median_seconds": 2.8080945960246027
+        },
+        "from_binary": {
+          "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 2.754800303839147,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 2.7758571207523346,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 2.486197961959988,
+              "matches": true
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 2.694302742369473,
+              "matches": true
+            }
+          ],
+          "median_seconds": 2.754800303839147
+        },
+        "hand_bd": {
+          "sql_sha256": "19635d50ce021ab8ee10029e071d468b8a898293d34b655fb6de229ecbc717ac",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 2.6145962360315025,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 2.8193991081789136,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 2.5693351356312633,
+              "matches": true
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 2.506651394069195,
+              "matches": true
+            }
+          ],
+          "median_seconds": 2.6145962360315025
+        },
+        "hand_triangle_path": {
+          "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 1.673872068990022,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 1.711949362885207,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 1.6133653679862618,
+              "matches": true
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 2.5030655437149107,
+              "matches": true
+            }
+          ],
+          "median_seconds": 1.673872068990022
+        },
+        "base": {
+          "sql_sha256": "f0c503ba1095b1e14228f25765045e48dbb182b5d34a85928a8fda3d3139b8f5",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 1.2083449652418494,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 1.079481535591185,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 1.205236580222845,
+              "matches": true
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 1.14313840912655,
+              "matches": true
+            }
+          ],
+          "median_seconds": 1.205236580222845
+        },
+        "h9": {
+          "sql_sha256": "6a0f857cd1e62bdcca2964bf0984dff103731dfc52c312e601bfffc76544a46c",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 1.4669783762656152,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 1.3146347859874368,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 1.3142363661900163,
+              "matches": true
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 244606197,
+              "seconds": 1.2644835240207613,
+              "matches": true
+            }
+          ],
+          "median_seconds": 1.3146347859874368
+        }
+      }
+    },
+    {
+      "query": "5cycle_2",
+      "dataset": "berkstan",
+      "input": {
+        "dataset": "berkstan",
+        "source": "/data/wcoj_by_sql/datasets/web-BerkStan.csv",
+        "source_sha256": "65269a865a34d83cd74bde7197e1cba83f7f686579bafa93cb8c5ae4a9363883",
+        "scale": 0.3,
+        "seed": 42,
+        "flags": [],
+        "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+        "scaling": "upstream sorted-node shuffle, induced subgraph",
+        "scaler_binary_sha256": "f659d50c5ee078d0717b4ab329ce154d9c6a0eeac6093467fb378ea122f4ad03",
+        "scaler_source_sha256": "ce408e5ac3a7e870f04095e593115392e262a0576573afaef7ae8a58536ad895",
+        "scaler_lock_sha256": "cc73a1648d3d4d072732885840ea7ab72de873d38806c0378e5db751cedc9fa0",
+        "input_csv": "/data/wcoj_by_sql/flowlog_sql/berkstan_scale0.3_seed42.csv",
+        "input_csv_sha256": "c92fcd9b42bbea93817174dc952e1275fd52952d68b46fffffb8ad731ab5dea3",
+        "rows": 690966,
+        "distinct_edges": 690966,
+        "database": "/data/wcoj_by_sql/flowlog_sql/berkstan_scale0.3_seed42.duckdb",
+        "load_seconds": 1.5414120689965785
+      },
+      "expected_count": 1127784918,
+      "equivalent_sql_aliases": {
+        "factored_binary": "from_binary"
+      },
+      "plans": {
+        "hand_cd": {
+          "sql_sha256": "3c4ec3a4cdc3be722d6ce7114c6defc4b08b6e0bda04a91c716077e5db89877f",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 4.79322017589584,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 3.897973293904215,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 4.960490787867457,
+              "matches": true
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 3.868253114167601,
+              "matches": true
+            }
+          ],
+          "median_seconds": 4.79322017589584
+        },
+        "from_binary": {
+          "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 3.878090306185186,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 4.064524094108492,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 5.664340076968074,
+              "matches": true
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 5.60423674993217,
+              "matches": true
+            }
+          ],
+          "median_seconds": 4.064524094108492
+        },
+        "hand_bd": {
+          "sql_sha256": "19635d50ce021ab8ee10029e071d468b8a898293d34b655fb6de229ecbc717ac",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 4.42733067786321,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 3.647373156156391,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 5.232072328682989,
+              "matches": true
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 5.310190042015165,
+              "matches": true
+            }
+          ],
+          "median_seconds": 4.42733067786321
+        },
+        "hand_triangle_path": {
+          "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 0.9670608886517584,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 1.0305658960714936,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 1.0230474909767509,
+              "matches": true
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 0.9980254210531712,
+              "matches": true
+            }
+          ],
+          "median_seconds": 1.0230474909767509
+        },
+        "base": {
+          "sql_sha256": "f0c503ba1095b1e14228f25765045e48dbb182b5d34a85928a8fda3d3139b8f5",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 1.1814049282111228,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 1.2197604337707162,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 1.6516262460500002,
+              "matches": true
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 1.480002070311457,
+              "matches": true
+            }
+          ],
+          "median_seconds": 1.2197604337707162
+        },
+        "h9": {
+          "sql_sha256": "6a0f857cd1e62bdcca2964bf0984dff103731dfc52c312e601bfffc76544a46c",
+          "runs": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 0.8622970571741462,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 0.8822330050170422,
+              "matches": true
+            },
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 0.8886616011150181,
+              "matches": true
+            }
+          ],
+          "warmups": [
+            {
+              "status": "ok",
+              "count": 1127784918,
+              "seconds": 0.8888185457326472,
+              "matches": true
+            }
+          ],
+          "median_seconds": 0.8822330050170422
+        }
+      }
+    }
+  ]
+}

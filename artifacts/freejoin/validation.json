@@ -1,0 +1,2807 @@
+{
+  "duckdb": "1.3.0",
+  "fixtures": [
+    "empty",
+    "singleton_loop",
+    "directed_cycle_with_sink",
+    "complete_with_loops",
+    "nonfunctional_projection_duplicates",
+    "starfish_sink_center",
+    "random_0",
+    "random_1",
+    "random_2",
+    "random_3",
+    "random_4",
+    "random_5"
+  ],
+  "oracle": "independent brute-force original upstream CQ; compare complete tuple sets, uniqueness and COUNT",
+  "cases": [
+    {
+      "query": "5cycle",
+      "plan": "hand_cd",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "8d1e39b9ba9441257f7691889f4d7cda33933630e92e380e8983a44ca294b3e9"
+    },
+    {
+      "query": "5cycle",
+      "plan": "from_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "factored_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "hand_cd",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "8d1e39b9ba9441257f7691889f4d7cda33933630e92e380e8983a44ca294b3e9"
+    },
+    {
+      "query": "5cycle",
+      "plan": "from_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "factored_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "hand_cd",
+      "fixture": "directed_cycle_with_sink",
+      "count": 5,
+      "matches": true,
+      "sql_sha256": "8d1e39b9ba9441257f7691889f4d7cda33933630e92e380e8983a44ca294b3e9"
+    },
+    {
+      "query": "5cycle",
+      "plan": "from_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 5,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "factored_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 5,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "hand_cd",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "8d1e39b9ba9441257f7691889f4d7cda33933630e92e380e8983a44ca294b3e9"
+    },
+    {
+      "query": "5cycle",
+      "plan": "from_binary",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "factored_binary",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "hand_cd",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "8d1e39b9ba9441257f7691889f4d7cda33933630e92e380e8983a44ca294b3e9"
+    },
+    {
+      "query": "5cycle",
+      "plan": "from_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "factored_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "hand_cd",
+      "fixture": "starfish_sink_center",
+      "count": 5,
+      "matches": true,
+      "sql_sha256": "8d1e39b9ba9441257f7691889f4d7cda33933630e92e380e8983a44ca294b3e9"
+    },
+    {
+      "query": "5cycle",
+      "plan": "from_binary",
+      "fixture": "starfish_sink_center",
+      "count": 5,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "factored_binary",
+      "fixture": "starfish_sink_center",
+      "count": 5,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "hand_cd",
+      "fixture": "random_0",
+      "count": 11,
+      "matches": true,
+      "sql_sha256": "8d1e39b9ba9441257f7691889f4d7cda33933630e92e380e8983a44ca294b3e9"
+    },
+    {
+      "query": "5cycle",
+      "plan": "from_binary",
+      "fixture": "random_0",
+      "count": 11,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "factored_binary",
+      "fixture": "random_0",
+      "count": 11,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "hand_cd",
+      "fixture": "random_1",
+      "count": 28,
+      "matches": true,
+      "sql_sha256": "8d1e39b9ba9441257f7691889f4d7cda33933630e92e380e8983a44ca294b3e9"
+    },
+    {
+      "query": "5cycle",
+      "plan": "from_binary",
+      "fixture": "random_1",
+      "count": 28,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "factored_binary",
+      "fixture": "random_1",
+      "count": 28,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "hand_cd",
+      "fixture": "random_2",
+      "count": 724,
+      "matches": true,
+      "sql_sha256": "8d1e39b9ba9441257f7691889f4d7cda33933630e92e380e8983a44ca294b3e9"
+    },
+    {
+      "query": "5cycle",
+      "plan": "from_binary",
+      "fixture": "random_2",
+      "count": 724,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "factored_binary",
+      "fixture": "random_2",
+      "count": 724,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "hand_cd",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "8d1e39b9ba9441257f7691889f4d7cda33933630e92e380e8983a44ca294b3e9"
+    },
+    {
+      "query": "5cycle",
+      "plan": "from_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "factored_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "hand_cd",
+      "fixture": "random_4",
+      "count": 122,
+      "matches": true,
+      "sql_sha256": "8d1e39b9ba9441257f7691889f4d7cda33933630e92e380e8983a44ca294b3e9"
+    },
+    {
+      "query": "5cycle",
+      "plan": "from_binary",
+      "fixture": "random_4",
+      "count": 122,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "factored_binary",
+      "fixture": "random_4",
+      "count": 122,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "hand_cd",
+      "fixture": "random_5",
+      "count": 723,
+      "matches": true,
+      "sql_sha256": "8d1e39b9ba9441257f7691889f4d7cda33933630e92e380e8983a44ca294b3e9"
+    },
+    {
+      "query": "5cycle",
+      "plan": "from_binary",
+      "fixture": "random_5",
+      "count": 723,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle",
+      "plan": "factored_binary",
+      "fixture": "random_5",
+      "count": 723,
+      "matches": true,
+      "sql_sha256": "1f77b3cdce65cca3d7e8d06c9d6f54042161116d48f9a69c3b68261912768b49"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "hand_cd",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "a0da08019b7ea9bcc5b5d7b696415b545974f29848db8e4c872b209d758f64d2"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "from_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "factored_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "hand_cd",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "a0da08019b7ea9bcc5b5d7b696415b545974f29848db8e4c872b209d758f64d2"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "from_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "factored_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "hand_cd",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "a0da08019b7ea9bcc5b5d7b696415b545974f29848db8e4c872b209d758f64d2"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "from_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "factored_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "hand_cd",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "a0da08019b7ea9bcc5b5d7b696415b545974f29848db8e4c872b209d758f64d2"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "from_binary",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "factored_binary",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "hand_cd",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "a0da08019b7ea9bcc5b5d7b696415b545974f29848db8e4c872b209d758f64d2"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "from_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "factored_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "hand_cd",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "a0da08019b7ea9bcc5b5d7b696415b545974f29848db8e4c872b209d758f64d2"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "from_binary",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "factored_binary",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "hand_cd",
+      "fixture": "random_0",
+      "count": 5,
+      "matches": true,
+      "sql_sha256": "a0da08019b7ea9bcc5b5d7b696415b545974f29848db8e4c872b209d758f64d2"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "from_binary",
+      "fixture": "random_0",
+      "count": 5,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "factored_binary",
+      "fixture": "random_0",
+      "count": 5,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "hand_cd",
+      "fixture": "random_1",
+      "count": 18,
+      "matches": true,
+      "sql_sha256": "a0da08019b7ea9bcc5b5d7b696415b545974f29848db8e4c872b209d758f64d2"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "from_binary",
+      "fixture": "random_1",
+      "count": 18,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "factored_binary",
+      "fixture": "random_1",
+      "count": 18,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "hand_cd",
+      "fixture": "random_2",
+      "count": 694,
+      "matches": true,
+      "sql_sha256": "a0da08019b7ea9bcc5b5d7b696415b545974f29848db8e4c872b209d758f64d2"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "from_binary",
+      "fixture": "random_2",
+      "count": 694,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "factored_binary",
+      "fixture": "random_2",
+      "count": 694,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "hand_cd",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "a0da08019b7ea9bcc5b5d7b696415b545974f29848db8e4c872b209d758f64d2"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "from_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "factored_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "hand_cd",
+      "fixture": "random_4",
+      "count": 92,
+      "matches": true,
+      "sql_sha256": "a0da08019b7ea9bcc5b5d7b696415b545974f29848db8e4c872b209d758f64d2"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "from_binary",
+      "fixture": "random_4",
+      "count": 92,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "factored_binary",
+      "fixture": "random_4",
+      "count": 92,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "hand_cd",
+      "fixture": "random_5",
+      "count": 620,
+      "matches": true,
+      "sql_sha256": "a0da08019b7ea9bcc5b5d7b696415b545974f29848db8e4c872b209d758f64d2"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "from_binary",
+      "fixture": "random_5",
+      "count": 620,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_1",
+      "plan": "factored_binary",
+      "fixture": "random_5",
+      "count": 620,
+      "matches": true,
+      "sql_sha256": "2cb1c8f55035c6b09e74400f2ace9733bdc514ce3a5d90225965e2bd012e0508"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_cd",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "3c4ec3a4cdc3be722d6ce7114c6defc4b08b6e0bda04a91c716077e5db89877f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "from_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "factored_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_bd",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "19635d50ce021ab8ee10029e071d468b8a898293d34b655fb6de229ecbc717ac"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_triangle_path",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_cd",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "3c4ec3a4cdc3be722d6ce7114c6defc4b08b6e0bda04a91c716077e5db89877f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "from_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "factored_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_bd",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "19635d50ce021ab8ee10029e071d468b8a898293d34b655fb6de229ecbc717ac"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_triangle_path",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_cd",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "3c4ec3a4cdc3be722d6ce7114c6defc4b08b6e0bda04a91c716077e5db89877f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "from_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "factored_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_bd",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "19635d50ce021ab8ee10029e071d468b8a898293d34b655fb6de229ecbc717ac"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_triangle_path",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_cd",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "3c4ec3a4cdc3be722d6ce7114c6defc4b08b6e0bda04a91c716077e5db89877f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "from_binary",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "factored_binary",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_bd",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "19635d50ce021ab8ee10029e071d468b8a898293d34b655fb6de229ecbc717ac"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_triangle_path",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_cd",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "3c4ec3a4cdc3be722d6ce7114c6defc4b08b6e0bda04a91c716077e5db89877f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "from_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "factored_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_bd",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "19635d50ce021ab8ee10029e071d468b8a898293d34b655fb6de229ecbc717ac"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_triangle_path",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_cd",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "3c4ec3a4cdc3be722d6ce7114c6defc4b08b6e0bda04a91c716077e5db89877f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "from_binary",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "factored_binary",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_bd",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "19635d50ce021ab8ee10029e071d468b8a898293d34b655fb6de229ecbc717ac"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_triangle_path",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_cd",
+      "fixture": "random_0",
+      "count": 3,
+      "matches": true,
+      "sql_sha256": "3c4ec3a4cdc3be722d6ce7114c6defc4b08b6e0bda04a91c716077e5db89877f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "from_binary",
+      "fixture": "random_0",
+      "count": 3,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "factored_binary",
+      "fixture": "random_0",
+      "count": 3,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_bd",
+      "fixture": "random_0",
+      "count": 3,
+      "matches": true,
+      "sql_sha256": "19635d50ce021ab8ee10029e071d468b8a898293d34b655fb6de229ecbc717ac"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_triangle_path",
+      "fixture": "random_0",
+      "count": 3,
+      "matches": true,
+      "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_cd",
+      "fixture": "random_1",
+      "count": 14,
+      "matches": true,
+      "sql_sha256": "3c4ec3a4cdc3be722d6ce7114c6defc4b08b6e0bda04a91c716077e5db89877f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "from_binary",
+      "fixture": "random_1",
+      "count": 14,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "factored_binary",
+      "fixture": "random_1",
+      "count": 14,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_bd",
+      "fixture": "random_1",
+      "count": 14,
+      "matches": true,
+      "sql_sha256": "19635d50ce021ab8ee10029e071d468b8a898293d34b655fb6de229ecbc717ac"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_triangle_path",
+      "fixture": "random_1",
+      "count": 14,
+      "matches": true,
+      "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_cd",
+      "fixture": "random_2",
+      "count": 664,
+      "matches": true,
+      "sql_sha256": "3c4ec3a4cdc3be722d6ce7114c6defc4b08b6e0bda04a91c716077e5db89877f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "from_binary",
+      "fixture": "random_2",
+      "count": 664,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "factored_binary",
+      "fixture": "random_2",
+      "count": 664,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_bd",
+      "fixture": "random_2",
+      "count": 664,
+      "matches": true,
+      "sql_sha256": "19635d50ce021ab8ee10029e071d468b8a898293d34b655fb6de229ecbc717ac"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_triangle_path",
+      "fixture": "random_2",
+      "count": 664,
+      "matches": true,
+      "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_cd",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "3c4ec3a4cdc3be722d6ce7114c6defc4b08b6e0bda04a91c716077e5db89877f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "from_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "factored_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_bd",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "19635d50ce021ab8ee10029e071d468b8a898293d34b655fb6de229ecbc717ac"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_triangle_path",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_cd",
+      "fixture": "random_4",
+      "count": 72,
+      "matches": true,
+      "sql_sha256": "3c4ec3a4cdc3be722d6ce7114c6defc4b08b6e0bda04a91c716077e5db89877f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "from_binary",
+      "fixture": "random_4",
+      "count": 72,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "factored_binary",
+      "fixture": "random_4",
+      "count": 72,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_bd",
+      "fixture": "random_4",
+      "count": 72,
+      "matches": true,
+      "sql_sha256": "19635d50ce021ab8ee10029e071d468b8a898293d34b655fb6de229ecbc717ac"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_triangle_path",
+      "fixture": "random_4",
+      "count": 72,
+      "matches": true,
+      "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_cd",
+      "fixture": "random_5",
+      "count": 525,
+      "matches": true,
+      "sql_sha256": "3c4ec3a4cdc3be722d6ce7114c6defc4b08b6e0bda04a91c716077e5db89877f"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "from_binary",
+      "fixture": "random_5",
+      "count": 525,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "factored_binary",
+      "fixture": "random_5",
+      "count": 525,
+      "matches": true,
+      "sql_sha256": "3c06fcc32f073df6e8ce9b4b27d518818dc6758904cb522c6c6e8ce07d7b6636"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_bd",
+      "fixture": "random_5",
+      "count": 525,
+      "matches": true,
+      "sql_sha256": "19635d50ce021ab8ee10029e071d468b8a898293d34b655fb6de229ecbc717ac"
+    },
+    {
+      "query": "5cycle_2",
+      "plan": "hand_triangle_path",
+      "fixture": "random_5",
+      "count": 525,
+      "matches": true,
+      "sql_sha256": "23875ae57892115f69cdaf6a50adcc8f212bddc6bbfd61af9212e755f781220f"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "hand_cd",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "b32367a39f7bcba884c247a50dc5be4f8f19c1c1b51c6c280f9aaf4c9a808aab"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "from_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "factored_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "hand_cd",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "b32367a39f7bcba884c247a50dc5be4f8f19c1c1b51c6c280f9aaf4c9a808aab"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "from_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "factored_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "hand_cd",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "b32367a39f7bcba884c247a50dc5be4f8f19c1c1b51c6c280f9aaf4c9a808aab"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "from_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "factored_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "hand_cd",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "b32367a39f7bcba884c247a50dc5be4f8f19c1c1b51c6c280f9aaf4c9a808aab"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "from_binary",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "factored_binary",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "hand_cd",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "b32367a39f7bcba884c247a50dc5be4f8f19c1c1b51c6c280f9aaf4c9a808aab"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "from_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "factored_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "hand_cd",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "b32367a39f7bcba884c247a50dc5be4f8f19c1c1b51c6c280f9aaf4c9a808aab"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "from_binary",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "factored_binary",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "hand_cd",
+      "fixture": "random_0",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "b32367a39f7bcba884c247a50dc5be4f8f19c1c1b51c6c280f9aaf4c9a808aab"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "from_binary",
+      "fixture": "random_0",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "factored_binary",
+      "fixture": "random_0",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "hand_cd",
+      "fixture": "random_1",
+      "count": 11,
+      "matches": true,
+      "sql_sha256": "b32367a39f7bcba884c247a50dc5be4f8f19c1c1b51c6c280f9aaf4c9a808aab"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "from_binary",
+      "fixture": "random_1",
+      "count": 11,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "factored_binary",
+      "fixture": "random_1",
+      "count": 11,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "hand_cd",
+      "fixture": "random_2",
+      "count": 664,
+      "matches": true,
+      "sql_sha256": "b32367a39f7bcba884c247a50dc5be4f8f19c1c1b51c6c280f9aaf4c9a808aab"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "from_binary",
+      "fixture": "random_2",
+      "count": 664,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "factored_binary",
+      "fixture": "random_2",
+      "count": 664,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "hand_cd",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "b32367a39f7bcba884c247a50dc5be4f8f19c1c1b51c6c280f9aaf4c9a808aab"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "from_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "factored_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "hand_cd",
+      "fixture": "random_4",
+      "count": 71,
+      "matches": true,
+      "sql_sha256": "b32367a39f7bcba884c247a50dc5be4f8f19c1c1b51c6c280f9aaf4c9a808aab"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "from_binary",
+      "fixture": "random_4",
+      "count": 71,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "factored_binary",
+      "fixture": "random_4",
+      "count": 71,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "hand_cd",
+      "fixture": "random_5",
+      "count": 528,
+      "matches": true,
+      "sql_sha256": "b32367a39f7bcba884c247a50dc5be4f8f19c1c1b51c6c280f9aaf4c9a808aab"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "from_binary",
+      "fixture": "random_5",
+      "count": 528,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_3",
+      "plan": "factored_binary",
+      "fixture": "random_5",
+      "count": 528,
+      "matches": true,
+      "sql_sha256": "bf4773e3b2f07216dde904534638e3cb42f8847d0a66821bd613415c292da01c"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_cd",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "c1f134eed045dd61218b9ee008f3f6f9831847c53ecaabc06ef01813f451768b"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "from_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "factored_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_bd",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "afbf833e79c93652689988310b6f77a1cb189e289a509af5fd384667171262a3"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_cd",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "c1f134eed045dd61218b9ee008f3f6f9831847c53ecaabc06ef01813f451768b"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "from_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "factored_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_bd",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "afbf833e79c93652689988310b6f77a1cb189e289a509af5fd384667171262a3"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_cd",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "c1f134eed045dd61218b9ee008f3f6f9831847c53ecaabc06ef01813f451768b"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "from_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "factored_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_bd",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "afbf833e79c93652689988310b6f77a1cb189e289a509af5fd384667171262a3"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_cd",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "c1f134eed045dd61218b9ee008f3f6f9831847c53ecaabc06ef01813f451768b"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "from_binary",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "factored_binary",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_bd",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "afbf833e79c93652689988310b6f77a1cb189e289a509af5fd384667171262a3"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_cd",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "c1f134eed045dd61218b9ee008f3f6f9831847c53ecaabc06ef01813f451768b"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "from_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "factored_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_bd",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "afbf833e79c93652689988310b6f77a1cb189e289a509af5fd384667171262a3"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_cd",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "c1f134eed045dd61218b9ee008f3f6f9831847c53ecaabc06ef01813f451768b"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "from_binary",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "factored_binary",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_bd",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "afbf833e79c93652689988310b6f77a1cb189e289a509af5fd384667171262a3"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_cd",
+      "fixture": "random_0",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "c1f134eed045dd61218b9ee008f3f6f9831847c53ecaabc06ef01813f451768b"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "from_binary",
+      "fixture": "random_0",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "factored_binary",
+      "fixture": "random_0",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_bd",
+      "fixture": "random_0",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "afbf833e79c93652689988310b6f77a1cb189e289a509af5fd384667171262a3"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_cd",
+      "fixture": "random_1",
+      "count": 10,
+      "matches": true,
+      "sql_sha256": "c1f134eed045dd61218b9ee008f3f6f9831847c53ecaabc06ef01813f451768b"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "from_binary",
+      "fixture": "random_1",
+      "count": 10,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "factored_binary",
+      "fixture": "random_1",
+      "count": 10,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_bd",
+      "fixture": "random_1",
+      "count": 10,
+      "matches": true,
+      "sql_sha256": "afbf833e79c93652689988310b6f77a1cb189e289a509af5fd384667171262a3"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_cd",
+      "fixture": "random_2",
+      "count": 634,
+      "matches": true,
+      "sql_sha256": "c1f134eed045dd61218b9ee008f3f6f9831847c53ecaabc06ef01813f451768b"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "from_binary",
+      "fixture": "random_2",
+      "count": 634,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "factored_binary",
+      "fixture": "random_2",
+      "count": 634,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_bd",
+      "fixture": "random_2",
+      "count": 634,
+      "matches": true,
+      "sql_sha256": "afbf833e79c93652689988310b6f77a1cb189e289a509af5fd384667171262a3"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_cd",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "c1f134eed045dd61218b9ee008f3f6f9831847c53ecaabc06ef01813f451768b"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "from_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "factored_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_bd",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "afbf833e79c93652689988310b6f77a1cb189e289a509af5fd384667171262a3"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_cd",
+      "fixture": "random_4",
+      "count": 58,
+      "matches": true,
+      "sql_sha256": "c1f134eed045dd61218b9ee008f3f6f9831847c53ecaabc06ef01813f451768b"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "from_binary",
+      "fixture": "random_4",
+      "count": 58,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "factored_binary",
+      "fixture": "random_4",
+      "count": 58,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_bd",
+      "fixture": "random_4",
+      "count": 58,
+      "matches": true,
+      "sql_sha256": "afbf833e79c93652689988310b6f77a1cb189e289a509af5fd384667171262a3"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_cd",
+      "fixture": "random_5",
+      "count": 440,
+      "matches": true,
+      "sql_sha256": "c1f134eed045dd61218b9ee008f3f6f9831847c53ecaabc06ef01813f451768b"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "from_binary",
+      "fixture": "random_5",
+      "count": 440,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "factored_binary",
+      "fixture": "random_5",
+      "count": 440,
+      "matches": true,
+      "sql_sha256": "a4e7ca37e7bd96e8bd4dbbe82c66706e6919cfadb782e8af43cc08333bf90330"
+    },
+    {
+      "query": "5cycle_4",
+      "plan": "hand_bd",
+      "fixture": "random_5",
+      "count": 440,
+      "matches": true,
+      "sql_sha256": "afbf833e79c93652689988310b6f77a1cb189e289a509af5fd384667171262a3"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_cd",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "32690417d7636665812a4d2d89c0bc48ae9070f5c476acd7e16cae810e15bf15"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "from_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "factored_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_bd",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "c87635967c6a57b84a777f3cc544a687d864d42dbb803be305e8074a95e0119f"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_cd",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "32690417d7636665812a4d2d89c0bc48ae9070f5c476acd7e16cae810e15bf15"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "from_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "factored_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_bd",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "c87635967c6a57b84a777f3cc544a687d864d42dbb803be305e8074a95e0119f"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_cd",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "32690417d7636665812a4d2d89c0bc48ae9070f5c476acd7e16cae810e15bf15"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "from_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "factored_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_bd",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "c87635967c6a57b84a777f3cc544a687d864d42dbb803be305e8074a95e0119f"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_cd",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "32690417d7636665812a4d2d89c0bc48ae9070f5c476acd7e16cae810e15bf15"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "from_binary",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "factored_binary",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_bd",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "c87635967c6a57b84a777f3cc544a687d864d42dbb803be305e8074a95e0119f"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_cd",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "32690417d7636665812a4d2d89c0bc48ae9070f5c476acd7e16cae810e15bf15"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "from_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "factored_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_bd",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "c87635967c6a57b84a777f3cc544a687d864d42dbb803be305e8074a95e0119f"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_cd",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "32690417d7636665812a4d2d89c0bc48ae9070f5c476acd7e16cae810e15bf15"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "from_binary",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "factored_binary",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_bd",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "c87635967c6a57b84a777f3cc544a687d864d42dbb803be305e8074a95e0119f"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_cd",
+      "fixture": "random_0",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "32690417d7636665812a4d2d89c0bc48ae9070f5c476acd7e16cae810e15bf15"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "from_binary",
+      "fixture": "random_0",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "factored_binary",
+      "fixture": "random_0",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_bd",
+      "fixture": "random_0",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "c87635967c6a57b84a777f3cc544a687d864d42dbb803be305e8074a95e0119f"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_cd",
+      "fixture": "random_1",
+      "count": 9,
+      "matches": true,
+      "sql_sha256": "32690417d7636665812a4d2d89c0bc48ae9070f5c476acd7e16cae810e15bf15"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "from_binary",
+      "fixture": "random_1",
+      "count": 9,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "factored_binary",
+      "fixture": "random_1",
+      "count": 9,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_bd",
+      "fixture": "random_1",
+      "count": 9,
+      "matches": true,
+      "sql_sha256": "c87635967c6a57b84a777f3cc544a687d864d42dbb803be305e8074a95e0119f"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_cd",
+      "fixture": "random_2",
+      "count": 604,
+      "matches": true,
+      "sql_sha256": "32690417d7636665812a4d2d89c0bc48ae9070f5c476acd7e16cae810e15bf15"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "from_binary",
+      "fixture": "random_2",
+      "count": 604,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "factored_binary",
+      "fixture": "random_2",
+      "count": 604,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_bd",
+      "fixture": "random_2",
+      "count": 604,
+      "matches": true,
+      "sql_sha256": "c87635967c6a57b84a777f3cc544a687d864d42dbb803be305e8074a95e0119f"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_cd",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "32690417d7636665812a4d2d89c0bc48ae9070f5c476acd7e16cae810e15bf15"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "from_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "factored_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_bd",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "c87635967c6a57b84a777f3cc544a687d864d42dbb803be305e8074a95e0119f"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_cd",
+      "fixture": "random_4",
+      "count": 48,
+      "matches": true,
+      "sql_sha256": "32690417d7636665812a4d2d89c0bc48ae9070f5c476acd7e16cae810e15bf15"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "from_binary",
+      "fixture": "random_4",
+      "count": 48,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "factored_binary",
+      "fixture": "random_4",
+      "count": 48,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_bd",
+      "fixture": "random_4",
+      "count": 48,
+      "matches": true,
+      "sql_sha256": "c87635967c6a57b84a777f3cc544a687d864d42dbb803be305e8074a95e0119f"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_cd",
+      "fixture": "random_5",
+      "count": 366,
+      "matches": true,
+      "sql_sha256": "32690417d7636665812a4d2d89c0bc48ae9070f5c476acd7e16cae810e15bf15"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "from_binary",
+      "fixture": "random_5",
+      "count": 366,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "factored_binary",
+      "fixture": "random_5",
+      "count": 366,
+      "matches": true,
+      "sql_sha256": "fef68aa61ce48ab69014f808ead516fcf15503cac9d077e6cf7dec7bfaeaef4d"
+    },
+    {
+      "query": "5cycle_5",
+      "plan": "hand_bd",
+      "fixture": "random_5",
+      "count": 366,
+      "matches": true,
+      "sql_sha256": "c87635967c6a57b84a777f3cc544a687d864d42dbb803be305e8074a95e0119f"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_cd",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "ec6e04e7f6896d621843796eaab41589e1b59f1c9bebfd1f92ec8c16ac9309f3"
+    },
+    {
+      "query": "5clique",
+      "plan": "from_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "factored_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_bd",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "40cdff1e4473a6548bc333b00ba2fe97d401c3272345b3d101c78338371b07ee"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_cd",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "ec6e04e7f6896d621843796eaab41589e1b59f1c9bebfd1f92ec8c16ac9309f3"
+    },
+    {
+      "query": "5clique",
+      "plan": "from_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "factored_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_bd",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "40cdff1e4473a6548bc333b00ba2fe97d401c3272345b3d101c78338371b07ee"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_cd",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "ec6e04e7f6896d621843796eaab41589e1b59f1c9bebfd1f92ec8c16ac9309f3"
+    },
+    {
+      "query": "5clique",
+      "plan": "from_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "factored_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_bd",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "40cdff1e4473a6548bc333b00ba2fe97d401c3272345b3d101c78338371b07ee"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_cd",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "ec6e04e7f6896d621843796eaab41589e1b59f1c9bebfd1f92ec8c16ac9309f3"
+    },
+    {
+      "query": "5clique",
+      "plan": "from_binary",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "factored_binary",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_bd",
+      "fixture": "complete_with_loops",
+      "count": 1024,
+      "matches": true,
+      "sql_sha256": "40cdff1e4473a6548bc333b00ba2fe97d401c3272345b3d101c78338371b07ee"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_cd",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "ec6e04e7f6896d621843796eaab41589e1b59f1c9bebfd1f92ec8c16ac9309f3"
+    },
+    {
+      "query": "5clique",
+      "plan": "from_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "factored_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_bd",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "40cdff1e4473a6548bc333b00ba2fe97d401c3272345b3d101c78338371b07ee"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_cd",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "ec6e04e7f6896d621843796eaab41589e1b59f1c9bebfd1f92ec8c16ac9309f3"
+    },
+    {
+      "query": "5clique",
+      "plan": "from_binary",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "factored_binary",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_bd",
+      "fixture": "starfish_sink_center",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "40cdff1e4473a6548bc333b00ba2fe97d401c3272345b3d101c78338371b07ee"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_cd",
+      "fixture": "random_0",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "ec6e04e7f6896d621843796eaab41589e1b59f1c9bebfd1f92ec8c16ac9309f3"
+    },
+    {
+      "query": "5clique",
+      "plan": "from_binary",
+      "fixture": "random_0",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "factored_binary",
+      "fixture": "random_0",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_bd",
+      "fixture": "random_0",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "40cdff1e4473a6548bc333b00ba2fe97d401c3272345b3d101c78338371b07ee"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_cd",
+      "fixture": "random_1",
+      "count": 8,
+      "matches": true,
+      "sql_sha256": "ec6e04e7f6896d621843796eaab41589e1b59f1c9bebfd1f92ec8c16ac9309f3"
+    },
+    {
+      "query": "5clique",
+      "plan": "from_binary",
+      "fixture": "random_1",
+      "count": 8,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "factored_binary",
+      "fixture": "random_1",
+      "count": 8,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_bd",
+      "fixture": "random_1",
+      "count": 8,
+      "matches": true,
+      "sql_sha256": "40cdff1e4473a6548bc333b00ba2fe97d401c3272345b3d101c78338371b07ee"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_cd",
+      "fixture": "random_2",
+      "count": 574,
+      "matches": true,
+      "sql_sha256": "ec6e04e7f6896d621843796eaab41589e1b59f1c9bebfd1f92ec8c16ac9309f3"
+    },
+    {
+      "query": "5clique",
+      "plan": "from_binary",
+      "fixture": "random_2",
+      "count": 574,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "factored_binary",
+      "fixture": "random_2",
+      "count": 574,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_bd",
+      "fixture": "random_2",
+      "count": 574,
+      "matches": true,
+      "sql_sha256": "40cdff1e4473a6548bc333b00ba2fe97d401c3272345b3d101c78338371b07ee"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_cd",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "ec6e04e7f6896d621843796eaab41589e1b59f1c9bebfd1f92ec8c16ac9309f3"
+    },
+    {
+      "query": "5clique",
+      "plan": "from_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "factored_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_bd",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "40cdff1e4473a6548bc333b00ba2fe97d401c3272345b3d101c78338371b07ee"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_cd",
+      "fixture": "random_4",
+      "count": 42,
+      "matches": true,
+      "sql_sha256": "ec6e04e7f6896d621843796eaab41589e1b59f1c9bebfd1f92ec8c16ac9309f3"
+    },
+    {
+      "query": "5clique",
+      "plan": "from_binary",
+      "fixture": "random_4",
+      "count": 42,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "factored_binary",
+      "fixture": "random_4",
+      "count": 42,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_bd",
+      "fixture": "random_4",
+      "count": 42,
+      "matches": true,
+      "sql_sha256": "40cdff1e4473a6548bc333b00ba2fe97d401c3272345b3d101c78338371b07ee"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_cd",
+      "fixture": "random_5",
+      "count": 298,
+      "matches": true,
+      "sql_sha256": "ec6e04e7f6896d621843796eaab41589e1b59f1c9bebfd1f92ec8c16ac9309f3"
+    },
+    {
+      "query": "5clique",
+      "plan": "from_binary",
+      "fixture": "random_5",
+      "count": 298,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "factored_binary",
+      "fixture": "random_5",
+      "count": 298,
+      "matches": true,
+      "sql_sha256": "9984e6fc3149477a536bb7146565c83274df5bd15a2bf6e9e85ee890833afcd7"
+    },
+    {
+      "query": "5clique",
+      "plan": "hand_bd",
+      "fixture": "random_5",
+      "count": 298,
+      "matches": true,
+      "sql_sha256": "40cdff1e4473a6548bc333b00ba2fe97d401c3272345b3d101c78338371b07ee"
+    },
+    {
+      "query": "5starfish",
+      "plan": "hand_cd",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "32e02535a90c04023c6c493a9073a4fdfa304c0e53c6436878d79e108b9d5f65"
+    },
+    {
+      "query": "5starfish",
+      "plan": "from_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "factored_binary",
+      "fixture": "empty",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "hand_cd",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "32e02535a90c04023c6c493a9073a4fdfa304c0e53c6436878d79e108b9d5f65"
+    },
+    {
+      "query": "5starfish",
+      "plan": "from_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "factored_binary",
+      "fixture": "singleton_loop",
+      "count": 1,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "hand_cd",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "32e02535a90c04023c6c493a9073a4fdfa304c0e53c6436878d79e108b9d5f65"
+    },
+    {
+      "query": "5starfish",
+      "plan": "from_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "factored_binary",
+      "fixture": "directed_cycle_with_sink",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "hand_cd",
+      "fixture": "complete_with_loops",
+      "count": 4096,
+      "matches": true,
+      "sql_sha256": "32e02535a90c04023c6c493a9073a4fdfa304c0e53c6436878d79e108b9d5f65"
+    },
+    {
+      "query": "5starfish",
+      "plan": "from_binary",
+      "fixture": "complete_with_loops",
+      "count": 4096,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "factored_binary",
+      "fixture": "complete_with_loops",
+      "count": 4096,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "hand_cd",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "32e02535a90c04023c6c493a9073a4fdfa304c0e53c6436878d79e108b9d5f65"
+    },
+    {
+      "query": "5starfish",
+      "plan": "from_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "factored_binary",
+      "fixture": "nonfunctional_projection_duplicates",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "hand_cd",
+      "fixture": "starfish_sink_center",
+      "count": 5,
+      "matches": true,
+      "sql_sha256": "32e02535a90c04023c6c493a9073a4fdfa304c0e53c6436878d79e108b9d5f65"
+    },
+    {
+      "query": "5starfish",
+      "plan": "from_binary",
+      "fixture": "starfish_sink_center",
+      "count": 5,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "factored_binary",
+      "fixture": "starfish_sink_center",
+      "count": 5,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "hand_cd",
+      "fixture": "random_0",
+      "count": 2,
+      "matches": true,
+      "sql_sha256": "32e02535a90c04023c6c493a9073a4fdfa304c0e53c6436878d79e108b9d5f65"
+    },
+    {
+      "query": "5starfish",
+      "plan": "from_binary",
+      "fixture": "random_0",
+      "count": 2,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "factored_binary",
+      "fixture": "random_0",
+      "count": 2,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "hand_cd",
+      "fixture": "random_1",
+      "count": 17,
+      "matches": true,
+      "sql_sha256": "32e02535a90c04023c6c493a9073a4fdfa304c0e53c6436878d79e108b9d5f65"
+    },
+    {
+      "query": "5starfish",
+      "plan": "from_binary",
+      "fixture": "random_1",
+      "count": 17,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "factored_binary",
+      "fixture": "random_1",
+      "count": 17,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "hand_cd",
+      "fixture": "random_2",
+      "count": 2415,
+      "matches": true,
+      "sql_sha256": "32e02535a90c04023c6c493a9073a4fdfa304c0e53c6436878d79e108b9d5f65"
+    },
+    {
+      "query": "5starfish",
+      "plan": "from_binary",
+      "fixture": "random_2",
+      "count": 2415,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "factored_binary",
+      "fixture": "random_2",
+      "count": 2415,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "hand_cd",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "32e02535a90c04023c6c493a9073a4fdfa304c0e53c6436878d79e108b9d5f65"
+    },
+    {
+      "query": "5starfish",
+      "plan": "from_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "factored_binary",
+      "fixture": "random_3",
+      "count": 0,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "hand_cd",
+      "fixture": "random_4",
+      "count": 156,
+      "matches": true,
+      "sql_sha256": "32e02535a90c04023c6c493a9073a4fdfa304c0e53c6436878d79e108b9d5f65"
+    },
+    {
+      "query": "5starfish",
+      "plan": "from_binary",
+      "fixture": "random_4",
+      "count": 156,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "factored_binary",
+      "fixture": "random_4",
+      "count": 156,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "hand_cd",
+      "fixture": "random_5",
+      "count": 1803,
+      "matches": true,
+      "sql_sha256": "32e02535a90c04023c6c493a9073a4fdfa304c0e53c6436878d79e108b9d5f65"
+    },
+    {
+      "query": "5starfish",
+      "plan": "from_binary",
+      "fixture": "random_5",
+      "count": 1803,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    },
+    {
+      "query": "5starfish",
+      "plan": "factored_binary",
+      "fixture": "random_5",
+      "count": 1803,
+      "matches": true,
+      "sql_sha256": "cf2b9147f11f6ff7d8c54441400f1c2285c3e9ca0cb7902a7764b40458007974"
+    }
+  ],
+  "mismatches": [],
+  "elapsed_seconds": 7.477992654312402,
+  "total_checks": 348
+}

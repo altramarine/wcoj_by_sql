@@ -4,6 +4,8 @@
 
 改写入口是 [translate.py](translate.py)，默认使用 [cte.py](cte.py) 生成与原项目一致的 **有序 WITH closure**。可运行文件在 [cte_plans/](cte_plans/)，逐文件 source/SQL hash、物化选择、join operators 和分支互斥证明在 [manifest.json](cte_plans/manifest.json)。先前逐 predicate CTAS 的 [plans/](plans/) 保留为正确性与性能对照。本次改写独立于原有 split compiler 和 cardinality optimizer。
 
+The general [Free Join SQL generator](../freejoin/README.md) reads Datalog from stdin, generates SQL using the input atom order, and leaves execution to `run_sql.py`. Earlier hand-selected plans and measurements are retained in the [historical experiment results](../artifacts/freejoin/results/README.md).
+
 | Query family | 原始图模式 | Plans |
 |---|---|---:|
 | `5cycle` | 五环 | 4 |
