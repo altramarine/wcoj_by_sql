@@ -15,6 +15,7 @@ from plot_robustness_boxplot import (
     TIME_COLUMN,
     calculate_slowdowns,
     filter_disconnected_binary_plans,
+    format_duration,
     read_baselines,
     read_results,
 )
@@ -155,9 +156,9 @@ def plot_comparison(
     for index, dataset in enumerate(datasets):
         baseline = baselines_by_dataset[dataset].get(query)
         if baseline is not None and baseline[0] == "NORMAL":
-            tick_labels.append(f"{dataset}\n{baseline[1]:.1f}s")
+            tick_labels.append(f"{dataset}\n{format_duration(baseline[1])}")
         else:
-            tick_labels.append(f"{dataset}\nmedian, {reference_times[dataset]:.1f}s")
+            tick_labels.append(f"{dataset}\nmedian, {format_duration(reference_times[dataset])}")
             if baseline is not None and baseline[0] in {"TIMEOUT", "MEMORY_OUT"}:
                 failed_baseline_ticks.append(index)
     axis.set_xticklabels(tick_labels)

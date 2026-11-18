@@ -1,2 +1,0 @@
-wcoj Execution time: 3.019s
-default Execution time: 0.734s

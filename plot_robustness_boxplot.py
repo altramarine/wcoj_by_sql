@@ -12,6 +12,10 @@ STATUS_COLUMN = "status"
 TIME_COLUMN = "execution_time"
 
 
+def format_duration(seconds: float) -> str:
+    return f"{seconds * 1000:.1f}ms" if seconds < 0.1 else f"{seconds:.1f}s"
+
+
 def read_results(path: Path) -> pd.DataFrame:
     results = pd.read_csv(path, sep="\t")
     required = {"family", "query", STATUS_COLUMN, TIME_COLUMN}
@@ -51,7 +55,15 @@ def calculate_slowdowns(
 ) -> tuple[pd.DataFrame, dict[str, float]]:
     normalized = results.copy()
     normal_mask = normalized[STATUS_COLUMN] == "NORMAL"
-    reference_times = {}
+    # A query can have no successful plans while its SQL baseline succeeds.
+    # Keep that baseline available for failure-only comparisons across datasets.
+    reference_times = {
+        query_type: baselines[query_type][1]
+        for query_type in normalized["query_type"].unique()
+        if query_type in baselines
+        and baselines[query_type][0] == "NORMAL"
+        and baselines[query_type][1] > 0
+    }
 
     for query_type, group in normalized[normal_mask].groupby("query_type"):
         baseline = baselines.get(query_type)
@@ -78,8 +90,9 @@ def calculate_slowdowns(
     return normalized, reference_times
 
 
-def filter_disconnected_binary_plans(results: pd.DataFrame) -> pd.DataFrame:
-    plan_root = Path("robustness-test/binary")
+def filter_disconnected_binary_plans(
+    results: pd.DataFrame, plan_root: Path = Path("robustness-test/binary")
+) -> pd.DataFrame:
     excluded_queries = []
     for query in results.loc[results["family"] == "binary", "query"].unique():
         plan_path = plan_root / query
@@ -171,14 +184,14 @@ def plot_results(
         baseline = baselines.get(query_type)
         if baseline is not None and baseline[0] in {"TIMEOUT", "MEMORY_OUT"}:
             tick_labels.append(
-                f"{query_type}\nmedian, {reference_times[query_type]:.1f}s"
+                f"{query_type}\nmedian, {format_duration(reference_times[query_type])}"
             )
             failed_baseline_ticks.append(index)
         elif baseline is not None:
-            tick_labels.append(f"{query_type}\n{baseline[1]:.1f}s")
+            tick_labels.append(f"{query_type}\n{format_duration(baseline[1])}")
         else:
             tick_labels.append(
-                f"{query_type}\nmedian, {reference_times[query_type]:.1f}s"
+                f"{query_type}\nmedian, {format_duration(reference_times[query_type])}"
             )
     axis.set_xticklabels(tick_labels)
     for index in failed_baseline_ticks:
