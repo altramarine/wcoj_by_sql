@@ -90,6 +90,15 @@ ordered WITH closure, and leave execution to `run_sql.py`. Their implementations
 and documentation live in separate packages; root-level scripts are thin entry
 points.
 
+The [binary planner](binary_plan/README.md) uses exact subset DP and base degree
+norms, using each original atom occurrence once. The separate
+[semijoined binary planner](semijoined_binary_plan/README.md) jointly searches
+joins, variable projections and additional semijoins. It charges each helper's
+construction and execution independently, with no shared materialized results.
+Both use [shared LpBound services](lpbound_plan/README.md), emit SQL separately
+from execution, and choose build directions from LP bounds without profiling or
+historical intermediate cardinalities.
+
 Run robustness plans with a 15-minute timeout per query:
 
 ```bash
@@ -127,6 +136,32 @@ The baseline result format is:
 ```text
 dataset  query  status  execution_time
 ```
+
+For both formats, `execution_time` is the SQL execution time reported by
+`run_sql.py` as `Execution time: ...s`. It includes all SQL statements in the plan,
+including degree computation and intermediate materialization, and excludes
+process startup and dataset loading. Failed runs have `NA` as their execution
+time; a `NORMAL` run without a reported query time is recorded as `ERROR`.
+The outer `-t` process timeout still includes dataset loading.
+
+Per-plan stdout and stderr are retained under `<output-stem>.logs/<dataset>/`,
+grouped by `binary`, `wcoj`, or `baseline`. Each log includes the loaded row count,
+statement timings, and query result. Its `.meta.tsv` companion records the SQL
+path, process exit code, status, query time, and whole-process wall time. Query
+timings use a monotonic clock. Reusing an output path without `-r` overwrites its
+plan logs; use a new output path for an independent run.
+
+Historical TSV files contain whole-process wall times. Use a new output file for
+query-only measurements instead of appending to or resuming a historical file.
+
+The TopCats Q3 entries in `robustness-test/results-topcats-15min.tsv` and the
+matching `baseline.tsv` entry were replaced with the completed November 26, 2026
+rerun: all 50 binary and 50 WCOJ plans, full 28,511,807-edge input, 32 threads,
+no CPU pinning, and no NUMA operations. These Q3 timings exclude loading, with a
+411.553-second baseline; the other query entries retain historical process wall
+times. Each query is normalized by its matching baseline. The source experiment,
+previous-file backup, and measurement settings are recorded in
+[`results-topcats-15min.provenance.json`](robustness-test/results-topcats-15min.provenance.json).
 
 `robustness-test/test.sh` keeps the commands for the complete experiment. Commands
 for result files that have already been generated are commented out; currently the

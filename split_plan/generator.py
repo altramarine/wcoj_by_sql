@@ -4,7 +4,7 @@ import sys
 import re
 import json
 from dataclasses import dataclass, field
-from make_binary_plan import binary_gen
+from binary_plan.random import binary_gen
 
 @dataclass(order=False)
 class Relation:

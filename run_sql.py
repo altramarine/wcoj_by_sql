@@ -51,10 +51,11 @@ def run_sql_file(path: str, con=None, timeout=None):
         for stmt in statements:
             print(f"--- Executing ---\n{stmt[:200]}\n")
             try:
-                start = time.time()
+                start = time.perf_counter()
                 result = con.execute(stmt)
-                tm += time.time() - start
-                print(f"duration=: {time.time() - start:.3f}s")
+                elapsed = time.perf_counter() - start
+                tm += elapsed
+                print(f"duration=: {elapsed:.3f}s")
                 # Print results for SELECT statements
                 if result and result.description:
                     cols = [d[0] for d in result.description]
@@ -109,6 +110,7 @@ if __name__ == "__main__":
     con.execute("SET THREADS=32;")
     con.execute("CREATE TEMP TABLE R AS SELECT * FROM graph;")
     con.execute("DROP TABLE graph;")
+    print(f"Loaded rows: {con.execute('SELECT COUNT(*) FROM R').fetchone()[0]}")
 
     try:
         run_sql_file(args.sql, con, timeout=args.timeout)

@@ -1,0 +1,33 @@
+{
+  "op": "join",
+  "left": {
+    "op": "join",
+    "left": {
+      "op": "join",
+      "left": {
+        "op": "join",
+        "left": {"op": "atom", "name": "R1", "table": "R", "columns": {"a": "col0", "b": "col1"}},
+        "right": {"op": "atom", "name": "R2", "table": "R", "columns": {"b": "col0", "c": "col1"}}
+      },
+      "right": {"op": "atom", "name": "R6", "table": "R", "columns": {"a": "col0", "c": "col1"}}
+    },
+    "right": {
+      "op": "join",
+      "left": {
+        "op": "join",
+        "left": {"op": "atom", "name": "R6", "table": "R", "columns": {"a": "col0", "c": "col1"}},
+        "right": {"op": "atom", "name": "R7", "table": "R", "columns": {"c": "col0", "e": "col1"}}
+      },
+      "right": {"op": "atom", "name": "R5", "table": "R", "columns": {"e": "col0", "a": "col1"}}
+    }
+  },
+  "right": {
+    "op": "join",
+    "left": {
+      "op": "join",
+      "left": {"op": "atom", "name": "R3", "table": "R", "columns": {"c": "col0", "d": "col1"}},
+      "right": {"op": "atom", "name": "R4", "table": "R", "columns": {"d": "col0", "e": "col1"}}
+    },
+    "right": {"op": "atom", "name": "R7", "table": "R", "columns": {"c": "col0", "e": "col1"}}
+  }
+}

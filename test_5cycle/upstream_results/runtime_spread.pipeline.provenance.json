@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "source_experiment": "/data/wcoj_by_sql/experiments/chorded_fivecycles_pipeline_split_20261128_050450",
+  "artifact_sha256": {
+    "manifest.json": "ad83eac694372a015576009c63c3e5bf431f0f8b32a0ed88085b3f5e32f039d5",
+    "audit.json": "d8d8b050094a164220b92c79942b76c30a865474d7996089ca932bfca9253793",
+    "analysis_provenance.json": "cd261db4e4dec1639b330481cfec83a4d9afbea6f51a6f4216dcacfa376146e4",
+    "progress.json": "edc89da2a261af6a2cea36569e41ffcc9cab9200af067917ac0120d75a7810df",
+    "selected_baselines.json": "d3c2bb9f6ede85f8c94b68514d5d8222e03eca718e6c1ead6d37a4b4e5b003d0",
+    "pipeline_winners.json": "3921c9fa408c85ce47e7c31ffa84d6c27a970d9045aadace4039f805a274ce28",
+    "candidate_validation.json": "a2cf87aebca35d1a65c06961d71af7db16a569d13ee3777e5636371015b8a206",
+    "candidate_catalog.json": "4386eb6e49aab7089115cc3ebc80250f15f2d9e897e8b242d5eff7ef7fb02723"
+  },
+  "used_run_record_sha256": {
+    "baseline_5cycle_1_b1.json": "0ecf5c3b79082f13541501b8540ede2cbe0f2b03436a52c3c8e8d02b775a0a60",
+    "baseline_5cycle_1_b2.json": "c80305c3354e3cf075f31510fe30473180eeece69aedaac20b03619ce36facb6",
+    "baseline_5cycle_1_b3.json": "e32fb58c71108d5b89ae3b913e02012da127f12b4a045c1622fb24250bdd3eae",
+    "baseline_5cycle_1_base.json": "692b8fd98ae320f1752cb1d2ab39e3bde5c7832cbbd95568a9d077c19e438ab4",
+    "baseline_5cycle_2_b1.json": "30e102f793564a5f8ee05c7f30fef5f12325278513660bd346284d24ceaf2d8a",
+    "baseline_5cycle_2_b2.json": "a7f5b2b461a9ad1829ca79e962de81d776cb1e9887a098726cd3e956ac3b7341",
+    "baseline_5cycle_2_b3.json": "719c3bdb514c20bdc070622fd98782fa14153cb16c4536718315d8e45ac73924",
+    "baseline_5cycle_2_b4.json": "ee26f1d8623d6976b164a43204cd1eb9e3495b32659133ebb98b87cf7b5760d3",
+    "baseline_5cycle_2_b5.json": "0f64f9ffbe825a18f8caaac1402ac609e50948905441e83288a426a7cc32a91a",
+    "baseline_5cycle_2_base.json": "f93054e89463ba49fcb121c6e3b0f4c48690ff7ecf0a249e955a0094331f7a89",
+    "baseline_5cycle_4_b1.json": "ac39af0e191527c4732177e4995ee0436107890c2dc8ae316efc8f9f4ba692f1",
+    "baseline_5cycle_4_b2.json": "d4bff3dfa9b0a9be48f15c81b52504d3166aa837eb8b7482f54a9094d142a69f",
+    "baseline_5cycle_4_b3.json": "fdfb69469a1498ce1c46169da54b97ac4a431bd6d683ea418f4a4f1bdb985e19",
+    "baseline_5cycle_4_b4.json": "569ea966b7a496c9d4d382d313a6687712bce4e532399dd9264c10a19a49e497",
+    "baseline_5cycle_4_b5.json": "412edcf3322bef7fe2cba2a8751f63ff4efd3cdc147ac4459794809ecf537bde",
+    "baseline_5cycle_4_b6.json": "2adbac7c713d8b68212bd030f68cee15ade237d278852e82f1670e84711d8ddd",
+    "baseline_5cycle_4_base.json": "11383e63ef617bfd864ec4bdcf8570edbd42fc52d8254746205fd2065e3b9040",
+    "baseline_5cycle_5_b1.json": "d7eb01b89d3032dc82887d7ae72e613fda617f23854986ee7a75e71870728fa1",
+    "baseline_5cycle_5_b2.json": "f044799d14b325cc37caf2001a85657fe218dfde2ef0120856ba9c34bb0c3a99",
+    "baseline_5cycle_5_b3.json": "7d674b604a1d635d4fd69121e7d01f6da7aa204f1c09e8002f0ba64903e46fa1",
+    "baseline_5cycle_5_b4.json": "0c8f5dbc1a75f40b6ab80af429f4a5358d6a51526516312cecb4b742124cf19b",
+    "baseline_5cycle_5_b5.json": "c94c69896b913a3bcd904e0d4b0b17a37014e7f0cb2ab6d9f525fd8f988b8ec0",
+    "baseline_5cycle_5_base.json": "42ea81b8f7e260aabe9ec5fb07021794c1d6205546ec67ba2f6e9e06c5723db7",
+    "confirm_5cycle_1_r1_b2.json": "aacd4adaf8a1fbd7a1baf6635133a5c87510f1cf47f032ae4d62fa6567155736",
+    "confirm_5cycle_1_r1_b2__greedy_all.json": "9e4d3c29135595ae6064be17051728ea81a9d9db4c45eb51eaf311bc6a98d6cb",
+    "confirm_5cycle_1_r1_b2__no_split.json": "d4555fe360da9c160c99495de331663a710c52670682da927c289eefdf0af76e",
+    "confirm_5cycle_1_r2_b2.json": "ca6fee359ae268c2849c05576949ff5e91c3e6c6583b6fc0dff61365d1f438d8",
+    "confirm_5cycle_1_r2_b2__greedy_all.json": "7d0b6be7000c6777c83068bc59efddde527bcc6a1d823ac9423da7b2a043ba5f",
+    "confirm_5cycle_1_r2_b2__no_split.json": "a7e4dbe3b4d653bdc1820d86d2085f4505f021922fe5a2f7568999b9516a35ab",
+    "confirm_5cycle_1_r3_b2.json": "cdf17ee9a2a13dc792988e277d9ad413125eff5e9db214606a68cc62ed952fe8",
+    "confirm_5cycle_1_r3_b2__greedy_all.json": "80ed331d842d118698d11745f9535e873a1ce7305b0ec6d6dfb9d44498ad853a",
+    "confirm_5cycle_1_r3_b2__no_split.json": "034501d5fa3aac2f4be477b066e5edce7b1c2fa3e16dae28efa70946eef82b77",
+    "confirm_5cycle_2_r1_base.json": "4c5bf2911ca38d7ba79f9b242e57ccea48571c6866532793b64e0fc9e759e832",
+    "confirm_5cycle_2_r1_base__no_split.json": "df7631ab2ec2d6b0dfe6f4e5eb3fb001c0a3d05fe2804414084588435715e316",
+    "confirm_5cycle_2_r1_base__single_000.json": "bc58c91ff367b57ff1e7e41622db4c6e27a60c9510ffb8a627f5b3627dc8cf07",
+    "confirm_5cycle_2_r2_base.json": "c2e962bb43c9bbdad66525671b0079b8bdfc7aeda6b4a59be4fea6f104ed68c6",
+    "confirm_5cycle_2_r2_base__no_split.json": "9f6919c95ccca4deaec83fda65ff2e7439e5788b712914d9494ea3565c9680f8",
+    "confirm_5cycle_2_r2_base__single_000.json": "b64871e94f89a7566f83d9ae80826a36dcc2dbbdfe8c1e98eee7fe6b38310c23",
+    "confirm_5cycle_2_r3_base.json": "6ab4dce630f9ef11f805e40c9adc56ad17bc87f8ca521f49083906fc75fdd0e8",
+    "confirm_5cycle_2_r3_base__no_split.json": "206831d0bab2a1f6e99336010382af76abd1f71d1bbd94b691ca1640c24ed620",
+    "confirm_5cycle_2_r3_base__single_000.json": "f6dc91d59c65e25f097f8ff94727cbf4a68b04459a8c42c8b832cec8c9c0670f",
+    "confirm_5cycle_4_r1_b6.json": "468c39d52829016f7355feac535a0726dabb587b92c3e379f82d05b480c612e0",
+    "confirm_5cycle_4_r1_b6__no_split.json": "3222e8e70c1ebdea6cce791b3e3ab0b7c109a168cfaaa99dac0f65a3b11b72af",
+    "confirm_5cycle_4_r1_b6__single_000.json": "6833f0f54f0c2e801672dff805a87de294d02b0c636c77d07a5a824ac9f4c058",
+    "confirm_5cycle_4_r2_b6.json": "3d59f5754fa0c963ea3b514745354f1b2749457a3d650c081d1bbece39c2feef",
+    "confirm_5cycle_4_r2_b6__no_split.json": "b8fed3a9d4257b5ba2b2ca10a2b95598c6aba4d7089ce3606174516218757646",
+    "confirm_5cycle_4_r2_b6__single_000.json": "e8288f06d8a17154c9ca30092ba0f29593f14b411499887ed5c32cdcf5499187",
+    "confirm_5cycle_4_r3_b6.json": "ab5d237eb5c5f5d99674f7f000ef204bb2fe661ad3db5c2189c531981cc4b814",
+    "confirm_5cycle_4_r3_b6__no_split.json": "ab07f90e01c6137fa027953b496f649ec3694c2587b18d39e1caf22d322fe48d",
+    "confirm_5cycle_4_r3_b6__single_000.json": "02d92cdbbeb2a1973029e7f4eefcb61639a77e892d52ad04147afc3cdadc9059",
+    "confirm_5cycle_5_r1_b5.json": "3def8aa00d5b015267eae05c78d1c832b94e91d5dbd7867bd3124aa28e4638fc",
+    "confirm_5cycle_5_r1_b5__no_split.json": "5e37b6eb355c4065792d0cc87a1aa396603230575c64e048d5640dc14e7f0d11",
+    "confirm_5cycle_5_r1_b5__single_000.json": "58876bd821ab2200a518e25c9154b907f52f70227e4f9746187095ac92bf4592",
+    "confirm_5cycle_5_r2_b5.json": "0a6b7a0dc5dc8f0c7fb77a4072ffc4eb95053fcd69580aab9dd0e772d73de15d",
+    "confirm_5cycle_5_r2_b5__no_split.json": "2aebff5f836d077ad554cb4473673a00acd4c9d1ac9269802e1ecde252949723",
+    "confirm_5cycle_5_r2_b5__single_000.json": "08724976237a90b084dff7811e2e1b35d0deb4bc2b5c0e672817c0f7802e8661",
+    "confirm_5cycle_5_r3_b5.json": "583d105d78a6e56d9e3af276f751e458b94db5449ef6effa68dea31a3319635d",
+    "confirm_5cycle_5_r3_b5__no_split.json": "1bb105873585fe0e1f454cb325583d296fe7c4189c89ef8f2b043e75b5178733",
+    "confirm_5cycle_5_r3_b5__single_000.json": "167faaaa9e9ff834d11d3f1aaf3470d83eff3e064ca81f6a543c6554ad73e3a7"
+  },
+  "dataset": "topcats",
+  "full_dataset": true,
+  "rows": 28511807,
+  "duckdb": "1.3.0",
+  "threads": 32,
+  "memory_limit": "220GB",
+  "spill": false,
+  "affinity_policy": "inherited; no CPU binding or NUMA operations",
+  "timing": "SQL parse/settings, source DISTINCT, exact degrees, routes, all materializations/hash builds, joins and COUNT included; excludes connection/input loading, SQL generation, fixtures and separate profiles",
+  "baseline_screen_policy": "First successful incumbent: 900 s. Thereafter min(900,max(90,2*incumbent_wall_seconds)); interrupted runs below900 are screen_budget_exceeded, never completed runtimes. Fastest successful screening binary selected; this is not exhaustive join-tree optimization.",
+  "confirmation_policy": "Three NEW interleaved executions of original selected binary, generated no_split control and selected split (deduplicated). Screening/profile excluded from means. Failed controls are not repeated.",
+  "audit_binding": "The passed audit binds analysis_provenance.json; that provenance binds the current manifest and the complete current run-record inventory. Hashes are checked before any supplementary means are calculated.",
+  "interpretation": "Boxes/points are one successful native base/b screening execution per plan; distinct markers show three new confirmation runs averaged for the selected native binary, generated no-split binary control and selected automatic split. Failed and censored screenings appear only as top-of-panel status markers. This panel does not include 5cycle_3 or previous campaigns.",
+  "cells": [
+    {
+      "query": "5cycle_1",
+      "result_count": 9985967236,
+      "screened_native_count": 4,
+      "successful_native_count": 3,
+      "native_screens": [
+        {
+          "run_id": "baseline_5cycle_1_b1",
+          "plan": "b1",
+          "status": "ok",
+          "timeout_seconds": 900.0,
+          "wall_seconds": 718.9209256069735,
+          "count": 9985967236
+        },
+        {
+          "run_id": "baseline_5cycle_1_b2",
+          "plan": "b2",
+          "status": "ok",
+          "timeout_seconds": 900.0,
+          "wall_seconds": 499.6224623946473,
+          "count": 9985967236
+        },
+        {
+          "run_id": "baseline_5cycle_1_b3",
+          "plan": "b3",
+          "status": "oom",
+          "timeout_seconds": 900.0,
+          "wall_seconds": 56.821721411310136,
+          "count": null
+        },
+        {
+          "run_id": "baseline_5cycle_1_base",
+          "plan": "base",
+          "status": "ok",
+          "timeout_seconds": 900.0,
+          "wall_seconds": 623.5922555383295,
+          "count": 9985967236
+        }
+      ],
+      "screen_status_counts": {
+        "ok": 3,
+        "oom": 1
+      },
+      "selected_native_plan": "b2",
+      "native_confirmation_mean_seconds": 521.1941429373497,
+      "native_confirmation_seconds": [
+        501.96984490938485,
+        555.8471595468,
+        505.7654243558645
+      ],
+      "generated_no_split_plan": "b2__no_split",
+      "generated_no_split_confirmation_mean_seconds": 509.69711830156547,
+      "generated_no_split_confirmation_seconds": [
+        491.5165537102148,
+        547.9327468462288,
+        489.6420543482527
+      ],
+      "selected_plan": "b2__greedy_all",
+      "selected_is_split": true,
+      "split_confirmation_mean_seconds": 155.48180450623235,
+      "split_confirmation_seconds": [
+        153.16145539097488,
+        151.39863573759794,
+        161.8853223901242
+      ]
+    },
+    {
+      "query": "5cycle_2",
+      "result_count": 2938929781,
+      "screened_native_count": 6,
+      "successful_native_count": 1,
+      "native_screens": [
+        {
+          "run_id": "baseline_5cycle_2_b1",
+          "plan": "b1",
+          "status": "oom",
+          "timeout_seconds": 160.49246586486697,
+          "wall_seconds": 42.81100117228925,
+          "count": null
+        },
+        {
+          "run_id": "baseline_5cycle_2_b2",
+          "plan": "b2",
+          "status": "oom",
+          "timeout_seconds": 160.49246586486697,
+          "wall_seconds": 43.704684681259096,
+          "count": null
+        },
+        {
+          "run_id": "baseline_5cycle_2_b3",
+          "plan": "b3",
+          "status": "oom",
+          "timeout_seconds": 160.49246586486697,
+          "wall_seconds": 42.11263432353735,
+          "count": null
+        },
+        {
+          "run_id": "baseline_5cycle_2_b4",
+          "plan": "b4",
+          "status": "screen_budget_exceeded",
+          "timeout_seconds": 160.49246586486697,
+          "wall_seconds": 160.8542696973309,
+          "count": null
+        },
+        {
+          "run_id": "baseline_5cycle_2_b5",
+          "plan": "b5",
+          "status": "screen_budget_exceeded",
+          "timeout_seconds": 160.49246586486697,
+          "wall_seconds": 191.97324255108833,
+          "count": null
+        },
+        {
+          "run_id": "baseline_5cycle_2_base",
+          "plan": "base",
+          "status": "ok",
+          "timeout_seconds": 900.0,
+          "wall_seconds": 80.24623293243349,
+          "count": 2938929781
+        }
+      ],
+      "screen_status_counts": {
+        "oom": 3,
+        "screen_budget_exceeded": 2,
+        "ok": 1
+      },
+      "selected_native_plan": "base",
+      "native_confirmation_mean_seconds": 78.65982781350613,
+      "native_confirmation_seconds": [
+        78.42011047992855,
+        76.96763414051384,
+        80.59173882007599
+      ],
+      "generated_no_split_plan": "base__no_split",
+      "generated_no_split_confirmation_mean_seconds": 70.01646620066215,
+      "generated_no_split_confirmation_seconds": [
+        70.42472069058567,
+        69.06875804811716,
+        70.55591986328363
+      ],
+      "selected_plan": "base__single_000",
+      "selected_is_split": true,
+      "split_confirmation_mean_seconds": 65.98271932483961,
+      "split_confirmation_seconds": [
+        67.0743517857045,
+        66.2812941307202,
+        64.59251205809414
+      ]
+    },
+    {
+      "query": "5cycle_4",
+      "result_count": 1105701864,
+      "screened_native_count": 7,
+      "successful_native_count": 4,
+      "native_screens": [
+        {
+          "run_id": "baseline_5cycle_4_b1",
+          "plan": "b1",
+          "status": "screen_budget_exceeded",
+          "timeout_seconds": 90.0,
+          "wall_seconds": 90.6916343588382,
+          "count": null
+        },
+        {
+          "run_id": "baseline_5cycle_4_b2",
+          "plan": "b2",
+          "status": "oom",
+          "timeout_seconds": 90.0,
+          "wall_seconds": 49.59931105095893,
+          "count": null
+        },
+        {
+          "run_id": "baseline_5cycle_4_b3",
+          "plan": "b3",
+          "status": "ok",
+          "timeout_seconds": 90.0,
+          "wall_seconds": 49.72413366753608,
+          "count": 1105701864
+        },
+        {
+          "run_id": "baseline_5cycle_4_b4",
+          "plan": "b4",
+          "status": "screen_budget_exceeded",
+          "timeout_seconds": 90.0,
+          "wall_seconds": 90.40663052815944,
+          "count": null
+        },
+        {
+          "run_id": "baseline_5cycle_4_b5",
+          "plan": "b5",
+          "status": "ok",
+          "timeout_seconds": 900.0,
+          "wall_seconds": 80.8020757958293,
+          "count": 1105701864
+        },
+        {
+          "run_id": "baseline_5cycle_4_b6",
+          "plan": "b6",
+          "status": "ok",
+          "timeout_seconds": 161.6041515916586,
+          "wall_seconds": 40.29871354345232,
+          "count": 1105701864
+        },
+        {
+          "run_id": "baseline_5cycle_4_base",
+          "plan": "base",
+          "status": "ok",
+          "timeout_seconds": 90.0,
+          "wall_seconds": 65.667969240807,
+          "count": 1105701864
+        }
+      ],
+      "screen_status_counts": {
+        "screen_budget_exceeded": 2,
+        "oom": 1,
+        "ok": 4
+      },
+      "selected_native_plan": "b6",
+      "native_confirmation_mean_seconds": 42.19831728748977,
+      "native_confirmation_seconds": [
+        40.57862262241542,
+        43.09926585573703,
+        42.91706338431686
+      ],
+      "generated_no_split_plan": "b6__no_split",
+      "generated_no_split_confirmation_mean_seconds": 40.33654308101783,
+      "generated_no_split_confirmation_seconds": [
+        40.15912247821689,
+        40.06500029191375,
+        40.78550647292286
+      ],
+      "selected_plan": "b6__single_000",
+      "selected_is_split": true,
+      "split_confirmation_mean_seconds": 35.758832296667,
+      "split_confirmation_seconds": [
+        35.04433172382414,
+        34.88020335417241,
+        37.35196181200445
+      ]
+    },
+    {
+      "query": "5cycle_5",
+      "result_count": 598380926,
+      "screened_native_count": 6,
+      "successful_native_count": 5,
+      "native_screens": [
+        {
+          "run_id": "baseline_5cycle_5_b1",
+          "plan": "b1",
+          "status": "screen_budget_exceeded",
+          "timeout_seconds": 90.0,
+          "wall_seconds": 90.77863803505898,
+          "count": null
+        },
+        {
+          "run_id": "baseline_5cycle_5_b2",
+          "plan": "b2",
+          "status": "ok",
+          "timeout_seconds": 90.0,
+          "wall_seconds": 39.514873943291605,
+          "count": 598380926
+        },
+        {
+          "run_id": "baseline_5cycle_5_b3",
+          "plan": "b3",
+          "status": "ok",
+          "timeout_seconds": 90.0,
+          "wall_seconds": 58.93903820030391,
+          "count": 598380926
+        },
+        {
+          "run_id": "baseline_5cycle_5_b4",
+          "plan": "b4",
+          "status": "ok",
+          "timeout_seconds": 90.0,
+          "wall_seconds": 39.07800984289497,
+          "count": 598380926
+        },
+        {
+          "run_id": "baseline_5cycle_5_b5",
+          "plan": "b5",
+          "status": "ok",
+          "timeout_seconds": 900.0,
+          "wall_seconds": 31.367938130162656,
+          "count": 598380926
+        },
+        {
+          "run_id": "baseline_5cycle_5_base",
+          "plan": "base",
+          "status": "ok",
+          "timeout_seconds": 90.0,
+          "wall_seconds": 46.56061780732125,
+          "count": 598380926
+        }
+      ],
+      "screen_status_counts": {
+        "screen_budget_exceeded": 1,
+        "ok": 5
+      },
+      "selected_native_plan": "b5",
+      "native_confirmation_mean_seconds": 31.8670750161012,
+      "native_confirmation_seconds": [
+        32.941983511671424,
+        30.371380406431854,
+        32.287861130200326
+      ],
+      "generated_no_split_plan": "b5__no_split",
+      "generated_no_split_confirmation_mean_seconds": 31.24929462590565,
+      "generated_no_split_confirmation_seconds": [
+        32.04328647535294,
+        30.800691766664386,
+        30.90390563569963
+      ],
+      "selected_plan": "b5__single_000",
+      "selected_is_split": true,
+      "split_confirmation_mean_seconds": 25.35061576962471,
+      "split_confirmation_seconds": [
+        24.010011947713792,
+        25.6204244075343,
+        26.421410953626037
+      ]
+    }
+  ],
+  "legacy_results_sha256": "df9acbcf80371d493b4ca9e42be770c47602707cedfa4a4cdee94c8eee21c9ba",
+  "legacy_metadata_sha256": "36c7b8b5c579e4a0e31e66322bff1ef183dea465b167e50d5a4aa7450e49a506",
+  "legacy_summary_policy": "Existing summary.json/summary.tsv retain historical records only; TopCats measurements and provenance are stored in this sidecar.",
+  "plot_script_sha256": "2ead84b74a4c5d0ce1004a67d12ddd2278a0f20b3360eec44330ec28b845a715",
+  "figure_sha256": {
+    "runtime_spread.png": "04b9d7195b3b0d225b28a89b5cb58a7430216177b8bc87b39b4a8a0f9fb684e2",
+    "runtime_spread.pdf": "092d375fdf6ffb7e789d6384b0d7aee1feaef115ac3db70921d0e2990ada8436"
+  },
+  "amazon_overlay_source": {
+    "experiment": "/data/wcoj_by_sql/experiments/amazon_pipeline_split_20261128_175216",
+    "artifact_sha256": {
+      "manifest.json": "ad816fd4cf96799a593e62521d5c9913ee530ab468d7cb9051b95fa7872fa59d",
+      "summary.json": "1493e32beb24b6f5c053bdfffe47b74a021cf7b4c6f13e3f584b748680559fb9",
+      "analysis_provenance.json": "70c5414457c88d51fe23b697d22f2ad156a36d346f472d2652348e0ca983619c",
+      "audit.json": "77d6100bebd8ef95abcf480259ed7abd8a4f61b7c77f7ae47cf69575bfa447ea",
+      "progress.json": "ed3d44324724bb87b132cf9a7be15212e83c5a7f3c9d35653f5e40d4628e1052"
+    }
+  }
+}

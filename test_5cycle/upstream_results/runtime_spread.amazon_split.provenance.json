@@ -1,0 +1,1084 @@
+{
+  "schema_version": 1,
+  "source_experiment": "/data/wcoj_by_sql/experiments/amazon_pipeline_split_20261128_175216",
+  "dataset": "amazon",
+  "full_dataset": true,
+  "rows": 3387388,
+  "duckdb": "1.3.0",
+  "threads": 64,
+  "memory_limit": "220GB",
+  "spill": false,
+  "affinity_policy": "inherited; no CPU binding or NUMA operations",
+  "timing": "SQL parse/settings, source DISTINCT, exact degrees, routes, all materializations/hash builds, joins and COUNT included; excludes connection/input loading, SQL generation, fixtures and separate profiles",
+  "historical_references": {
+    "5cycle_1": {
+      "best_binary_including_base": {
+        "query": "5cycle_1",
+        "algorithm": "base",
+        "kind": "duckdb",
+        "is_reference": true,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 353011407,
+        "reference_value": 353011407,
+        "correctness_match": true,
+        "elapsed_s_mean": 1.523286079056561,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 353011407,
+            "seconds": 1.523286079056561
+          }
+        ],
+        "sql_sha256": "022e06551933cee9bfe03414fce9581d54d37617e784fe66ed3b0dd07d81afbb",
+        "source": "robustness/baseline/5cycle_1_baseline.dl",
+        "source_sha256": "f9dc0d7550035b0b7d2e1f2c98b14b26deccd38384e95042ca6dee104c64503b",
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": {
+          "run_id": "20261104_155502_46632",
+          "elapsed_s_mean": 6.252139101,
+          "result_value": 353011407,
+          "workers": 64,
+          "flowlog_commit": "49d9999de3fbd406e3c7f3489bcaa87cf065e392"
+        },
+        "historical_count_matches": true,
+        "process_peak_rss_kb_so_far": 19914356
+      },
+      "best_b_star": {
+        "query": "5cycle_1",
+        "algorithm": "b3",
+        "kind": "duckdb",
+        "is_reference": false,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 353011407,
+        "reference_value": 353011407,
+        "correctness_match": true,
+        "elapsed_s_mean": 1.6360231130383909,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 353011407,
+            "seconds": 1.6360231130383909
+          }
+        ],
+        "sql_sha256": "3bc9a07cc06d6126e0e3f101509304f0d932055a7aae45fd2c021038ba272186",
+        "source": "robustness/hand_selected_split/5cycle_1/b3.dl",
+        "source_sha256": "465455bf3fc023c6b52e6be7737eb3ca09410160547a8a71477007d15d1883e9",
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": {
+          "run_id": "20261104_155502_46632",
+          "elapsed_s_mean": 4.294556465,
+          "result_value": 353011407,
+          "workers": 64,
+          "flowlog_commit": "49d9999de3fbd406e3c7f3489bcaa87cf065e392"
+        },
+        "historical_count_matches": true,
+        "process_peak_rss_kb_so_far": 19914356
+      },
+      "base": {
+        "query": "5cycle_1",
+        "algorithm": "base",
+        "kind": "duckdb",
+        "is_reference": true,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 353011407,
+        "reference_value": 353011407,
+        "correctness_match": true,
+        "elapsed_s_mean": 1.523286079056561,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 353011407,
+            "seconds": 1.523286079056561
+          }
+        ],
+        "sql_sha256": "022e06551933cee9bfe03414fce9581d54d37617e784fe66ed3b0dd07d81afbb",
+        "source": "robustness/baseline/5cycle_1_baseline.dl",
+        "source_sha256": "f9dc0d7550035b0b7d2e1f2c98b14b26deccd38384e95042ca6dee104c64503b",
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": {
+          "run_id": "20261104_155502_46632",
+          "elapsed_s_mean": 6.252139101,
+          "result_value": 353011407,
+          "workers": 64,
+          "flowlog_commit": "49d9999de3fbd406e3c7f3489bcaa87cf065e392"
+        },
+        "historical_count_matches": true,
+        "process_peak_rss_kb_so_far": 19914356
+      },
+      "duckdb_default": {
+        "query": "5cycle_1",
+        "algorithm": "duckdb_default",
+        "kind": "duckdb",
+        "is_reference": false,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 353011407,
+        "reference_value": 353011407,
+        "correctness_match": true,
+        "elapsed_s_mean": 2.6855308008380234,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 353011407,
+            "seconds": 2.6855308008380234
+          }
+        ],
+        "sql_sha256": "423c33cb53ee9fb13a5b33be04644bfc35cd460daf223070f3e668268d372a86",
+        "source": null,
+        "source_sha256": null,
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": null,
+        "historical_count_matches": null,
+        "process_peak_rss_kb_so_far": 19914356
+      }
+    },
+    "5cycle_2": {
+      "best_binary_including_base": {
+        "query": "5cycle_2",
+        "algorithm": "base",
+        "kind": "duckdb",
+        "is_reference": true,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 244606197,
+        "reference_value": 244606197,
+        "correctness_match": true,
+        "elapsed_s_mean": 1.271389584057033,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 244606197,
+            "seconds": 1.271389584057033
+          }
+        ],
+        "sql_sha256": "f0c503ba1095b1e14228f25765045e48dbb182b5d34a85928a8fda3d3139b8f5",
+        "source": "robustness/baseline/5cycle_2_baseline.dl",
+        "source_sha256": "2feecebfbf40d0a54878722ff6e29ba73fd62c5ffcf745f4b09303c8bdd7db7b",
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": {
+          "run_id": "20261028_035044_190450",
+          "elapsed_s_mean": 6.030123802,
+          "result_value": 244606197,
+          "workers": 64,
+          "flowlog_commit": "93f2a78a9a37aa36ebce2983256ee8fe366351fc"
+        },
+        "historical_count_matches": true,
+        "process_peak_rss_kb_so_far": 19914356
+      },
+      "best_b_star": {
+        "query": "5cycle_2",
+        "algorithm": "b2",
+        "kind": "duckdb",
+        "is_reference": false,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 244606197,
+        "reference_value": 244606197,
+        "correctness_match": true,
+        "elapsed_s_mean": 1.8722171396948397,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 244606197,
+            "seconds": 1.8722171396948397
+          }
+        ],
+        "sql_sha256": "4b70dd121a357088c4480fead7b5dfb98468db821e9f381a88a8bd4491281439",
+        "source": "robustness/hand_selected_split/5cycle_2/b2.dl",
+        "source_sha256": "b4e2c11ebc4b5ed58dc40085a9bea1bd62f5e71be6c1e4f450bfb6ae14c98a4d",
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": {
+          "run_id": "20261028_045658_200880",
+          "elapsed_s_mean": 8.254254026,
+          "result_value": 244606197,
+          "workers": 64,
+          "flowlog_commit": "93f2a78a9a37aa36ebce2983256ee8fe366351fc"
+        },
+        "historical_count_matches": true,
+        "process_peak_rss_kb_so_far": 26112100
+      },
+      "base": {
+        "query": "5cycle_2",
+        "algorithm": "base",
+        "kind": "duckdb",
+        "is_reference": true,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 244606197,
+        "reference_value": 244606197,
+        "correctness_match": true,
+        "elapsed_s_mean": 1.271389584057033,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 244606197,
+            "seconds": 1.271389584057033
+          }
+        ],
+        "sql_sha256": "f0c503ba1095b1e14228f25765045e48dbb182b5d34a85928a8fda3d3139b8f5",
+        "source": "robustness/baseline/5cycle_2_baseline.dl",
+        "source_sha256": "2feecebfbf40d0a54878722ff6e29ba73fd62c5ffcf745f4b09303c8bdd7db7b",
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": {
+          "run_id": "20261028_035044_190450",
+          "elapsed_s_mean": 6.030123802,
+          "result_value": 244606197,
+          "workers": 64,
+          "flowlog_commit": "93f2a78a9a37aa36ebce2983256ee8fe366351fc"
+        },
+        "historical_count_matches": true,
+        "process_peak_rss_kb_so_far": 19914356
+      },
+      "duckdb_default": {
+        "query": "5cycle_2",
+        "algorithm": "duckdb_default",
+        "kind": "duckdb",
+        "is_reference": false,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 244606197,
+        "reference_value": 244606197,
+        "correctness_match": true,
+        "elapsed_s_mean": 35.920542635023594,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 244606197,
+            "seconds": 35.920542635023594
+          }
+        ],
+        "sql_sha256": "60fc7c53c698f93ed57be4b73ccb375d45f58ae6504033b9514bf7450e273a9c",
+        "source": null,
+        "source_sha256": null,
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": null,
+        "historical_count_matches": null,
+        "process_peak_rss_kb_so_far": 19914356
+      }
+    },
+    "5cycle_4": {
+      "best_binary_including_base": {
+        "query": "5cycle_4",
+        "algorithm": "b5",
+        "kind": "duckdb",
+        "is_reference": false,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 168042647,
+        "reference_value": 168042647,
+        "correctness_match": true,
+        "elapsed_s_mean": 1.312001512851566,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 168042647,
+            "seconds": 1.312001512851566
+          }
+        ],
+        "sql_sha256": "f70a1fb1b87636358e40c26ce80b3757a9cba834d5dd5f7176d32098b1e58de0",
+        "source": "robustness/hand_selected_split/5cycle_4/b5.dl",
+        "source_sha256": "6acc8dc67de835718c767f7f730e0f79ccea2c8eb3f2cf1cceb32257f1f69648",
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": {
+          "run_id": "20261104_163224_83832",
+          "elapsed_s_mean": 7.173380325,
+          "result_value": 168042647,
+          "workers": 64,
+          "flowlog_commit": "49d9999de3fbd406e3c7f3489bcaa87cf065e392"
+        },
+        "historical_count_matches": true,
+        "process_peak_rss_kb_so_far": 201241752
+      },
+      "best_b_star": {
+        "query": "5cycle_4",
+        "algorithm": "b5",
+        "kind": "duckdb",
+        "is_reference": false,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 168042647,
+        "reference_value": 168042647,
+        "correctness_match": true,
+        "elapsed_s_mean": 1.312001512851566,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 168042647,
+            "seconds": 1.312001512851566
+          }
+        ],
+        "sql_sha256": "f70a1fb1b87636358e40c26ce80b3757a9cba834d5dd5f7176d32098b1e58de0",
+        "source": "robustness/hand_selected_split/5cycle_4/b5.dl",
+        "source_sha256": "6acc8dc67de835718c767f7f730e0f79ccea2c8eb3f2cf1cceb32257f1f69648",
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": {
+          "run_id": "20261104_163224_83832",
+          "elapsed_s_mean": 7.173380325,
+          "result_value": 168042647,
+          "workers": 64,
+          "flowlog_commit": "49d9999de3fbd406e3c7f3489bcaa87cf065e392"
+        },
+        "historical_count_matches": true,
+        "process_peak_rss_kb_so_far": 201241752
+      },
+      "base": {
+        "query": "5cycle_4",
+        "algorithm": "base",
+        "kind": "duckdb",
+        "is_reference": true,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 168042647,
+        "reference_value": 168042647,
+        "correctness_match": true,
+        "elapsed_s_mean": 2.5690685464069247,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 168042647,
+            "seconds": 2.5690685464069247
+          }
+        ],
+        "sql_sha256": "419cdf136fa24ec101a13447ccd05b9e0aedb23f047fa058312af8193e70fb5e",
+        "source": "robustness/baseline/5cycle_4_baseline.dl",
+        "source_sha256": "cdaffe139ee6f09edcfb637112653ca0f9790bfabc170a57aecfe3606ac99f02",
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": {
+          "run_id": "20261104_163224_83832",
+          "elapsed_s_mean": 4.920491271,
+          "result_value": 168042647,
+          "workers": 64,
+          "flowlog_commit": "49d9999de3fbd406e3c7f3489bcaa87cf065e392"
+        },
+        "historical_count_matches": true,
+        "process_peak_rss_kb_so_far": 201241752
+      },
+      "duckdb_default": {
+        "query": "5cycle_4",
+        "algorithm": "duckdb_default",
+        "kind": "duckdb",
+        "is_reference": false,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 168042647,
+        "reference_value": 168042647,
+        "correctness_match": true,
+        "elapsed_s_mean": 7.445171953178942,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 168042647,
+            "seconds": 7.445171953178942
+          }
+        ],
+        "sql_sha256": "3c088a030d6a9b19751991582939e68c7e87f91506f4378c615e7e8af38bc310",
+        "source": null,
+        "source_sha256": null,
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": null,
+        "historical_count_matches": null,
+        "process_peak_rss_kb_so_far": 201241752
+      }
+    },
+    "5cycle_5": {
+      "best_binary_including_base": {
+        "query": "5cycle_5",
+        "algorithm": "b5",
+        "kind": "duckdb",
+        "is_reference": false,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 114006226,
+        "reference_value": 114006226,
+        "correctness_match": true,
+        "elapsed_s_mean": 1.1934772511012852,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 114006226,
+            "seconds": 1.1934772511012852
+          }
+        ],
+        "sql_sha256": "e58f1907897a12b126540e353d3fe1cc08e86f2244db38316ceddb74e24a2c32",
+        "source": "robustness/hand_selected_split/5cycle_5/b5.dl",
+        "source_sha256": "053c22da416d90e2bd0bd114bd6971a00245956d5eb7d912e93083aec63b349d",
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": {
+          "run_id": "20261104_164913_111446",
+          "elapsed_s_mean": 2.070996005,
+          "result_value": 114006226,
+          "workers": 64,
+          "flowlog_commit": "49d9999de3fbd406e3c7f3489bcaa87cf065e392"
+        },
+        "historical_count_matches": true,
+        "process_peak_rss_kb_so_far": 201241752
+      },
+      "best_b_star": {
+        "query": "5cycle_5",
+        "algorithm": "b5",
+        "kind": "duckdb",
+        "is_reference": false,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 114006226,
+        "reference_value": 114006226,
+        "correctness_match": true,
+        "elapsed_s_mean": 1.1934772511012852,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 114006226,
+            "seconds": 1.1934772511012852
+          }
+        ],
+        "sql_sha256": "e58f1907897a12b126540e353d3fe1cc08e86f2244db38316ceddb74e24a2c32",
+        "source": "robustness/hand_selected_split/5cycle_5/b5.dl",
+        "source_sha256": "053c22da416d90e2bd0bd114bd6971a00245956d5eb7d912e93083aec63b349d",
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": {
+          "run_id": "20261104_164913_111446",
+          "elapsed_s_mean": 2.070996005,
+          "result_value": 114006226,
+          "workers": 64,
+          "flowlog_commit": "49d9999de3fbd406e3c7f3489bcaa87cf065e392"
+        },
+        "historical_count_matches": true,
+        "process_peak_rss_kb_so_far": 201241752
+      },
+      "base": {
+        "query": "5cycle_5",
+        "algorithm": "base",
+        "kind": "duckdb",
+        "is_reference": true,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 114006226,
+        "reference_value": 114006226,
+        "correctness_match": true,
+        "elapsed_s_mean": 1.3599506239406765,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 114006226,
+            "seconds": 1.3599506239406765
+          }
+        ],
+        "sql_sha256": "faf6b02135fc4275f0f22e8999be853ff4487a3904b2395a3e37f230a59dce3b",
+        "source": "robustness/baseline/5cycle_5_baseline.dl",
+        "source_sha256": "a0fe9851a0d1be10cc3d323df71cfa86eeb5f2274dd34edc8ed20f154808302c",
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": {
+          "run_id": "20261104_164913_111446",
+          "elapsed_s_mean": 7.207075178,
+          "result_value": 114006226,
+          "workers": 64,
+          "flowlog_commit": "49d9999de3fbd406e3c7f3489bcaa87cf065e392"
+        },
+        "historical_count_matches": true,
+        "process_peak_rss_kb_so_far": 201241752
+      },
+      "duckdb_default": {
+        "query": "5cycle_5",
+        "algorithm": "duckdb_default",
+        "kind": "duckdb",
+        "is_reference": false,
+        "dataset_file": "data/amazon.csv",
+        "scale": 1.0,
+        "seed": 42,
+        "workers": 64,
+        "repeat": 1,
+        "status": "ok",
+        "result_value": 114006226,
+        "reference_value": 114006226,
+        "correctness_match": true,
+        "elapsed_s_mean": 18.915524533949792,
+        "runs": [
+          {
+            "status": "ok",
+            "count": 114006226,
+            "seconds": 18.915524533949792
+          }
+        ],
+        "sql_sha256": "4c40fb3885c186f3860fe2380d68ebd8de7ae81c33dabd6488d1633ee8a5de25",
+        "source": null,
+        "source_sha256": null,
+        "input": {
+          "dataset": "amazon",
+          "source": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "source_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "scale": 1.0,
+          "seed": 42,
+          "flags": [],
+          "upstream_revision": "859f71273504f72e3f4cfd730f1067d725b9ce93",
+          "scaling": "unmodified full graph",
+          "input_csv": "/data/wcoj_by_sql/datasets/amazon0601.csv",
+          "input_csv_sha256": "e79c9594edd88b2d6748d4bb2c054012bec1e02f70c5665065310332cf01216c",
+          "rows": 3387388,
+          "distinct_edges": 3387388,
+          "database": "/data/wcoj_by_sql/flowlog_sql/amazon_scale1_seed42.duckdb",
+          "load_seconds": 0.5435968399979174
+        },
+        "historical_flowlog": null,
+        "historical_count_matches": null,
+        "process_peak_rss_kb_so_far": 201241752
+      }
+    }
+  },
+  "historical_results_sha256_expected": "df9acbcf80371d493b4ca9e42be770c47602707cedfa4a4cdee94c8eee21c9ba",
+  "artifact_sha256": {
+    "manifest.json": "ad816fd4cf96799a593e62521d5c9913ee530ab468d7cb9051b95fa7872fa59d",
+    "summary.json": "1493e32beb24b6f5c053bdfffe47b74a021cf7b4c6f13e3f584b748680559fb9",
+    "analysis_provenance.json": "70c5414457c88d51fe23b697d22f2ad156a36d346f472d2652348e0ca983619c",
+    "audit.json": "77d6100bebd8ef95abcf480259ed7abd8a4f61b7c77f7ae47cf69575bfa447ea",
+    "progress.json": "ed3d44324724bb87b132cf9a7be15212e83c5a7f3c9d35653f5e40d4628e1052"
+  },
+  "used_run_record_sha256": {
+    "runs/confirm_5cycle_1_r1_b2__greedy_all.json": "caf95f639930fc74bedad422e32da4c7e3ffc7a0564a7daa1c6ef39950350e3f",
+    "runs/confirm_5cycle_1_r1_base__no_split.json": "f60bc6054341ae41dd3c401d0a4e7b0afeb1000b64088d9610bcd7d64d8b1220",
+    "runs/confirm_5cycle_1_r1_base__single_000.json": "9d8e78db0b960de95dd551ee0889c84858e179ab78b9556f2c4631f59572841e",
+    "runs/confirm_5cycle_1_r2_b2__greedy_all.json": "f75240adf0bd3abe6cb93937ef72834b9687dc406ae217bb2e1fdc92a4382cb6",
+    "runs/confirm_5cycle_1_r2_base__no_split.json": "b1b69c5d0f6218a3a2f4ae9bbfd2581719995e966a6b45acb1544f32814a7cde",
+    "runs/confirm_5cycle_1_r2_base__single_000.json": "008abfa669ed62a7e2d31912cc3a3874bd3ec34056feb4f0de135557ff096899",
+    "runs/confirm_5cycle_1_r3_b2__greedy_all.json": "c137ea0abb3cb3ee09fa34caca53825b2bd6dfb4a1d77310b8f7ef12bd34f698",
+    "runs/confirm_5cycle_1_r3_base__no_split.json": "4c648fd686b439d221b177ed47f5816b0b308806b25f19be0bdaaab7ea1abf0a",
+    "runs/confirm_5cycle_1_r3_base__single_000.json": "e426286a751ca908b06f77373c1ac1007e612990578092cc94a666f3077facc6",
+    "runs/confirm_5cycle_2_r1_base__no_split.json": "32beccc93e09299a0d4e0e77eb3ae297f7fc285ba4301c4ace90fa33f76aca1e",
+    "runs/confirm_5cycle_2_r1_base__single_000.json": "f251a0dd9d8f209118ea543653282e53b7629fc7d8f61751813b1b519a2cdc16",
+    "runs/confirm_5cycle_2_r2_base__no_split.json": "22aa52f702e39a32adf7fdc8b360da6f85af9060a5694b2edee7b7aeaa50b243",
+    "runs/confirm_5cycle_2_r2_base__single_000.json": "c275ff650f785ec5c364ff93cb702b0c8ad33da0ff000c699b777bafece18be8",
+    "runs/confirm_5cycle_2_r3_base__no_split.json": "7f657fae6eeecf229918554f649818c8fbb980cc5f08e9cd81c29620f180107f",
+    "runs/confirm_5cycle_2_r3_base__single_000.json": "68cace2b742895144f6c9c11b47cccda1a5631c75ef10916c7290c5eaf3a9ab6",
+    "runs/confirm_5cycle_4_r1_b5__no_split.json": "44d69b376641186b03aea7b29351bf7c531a50c3a28da740cd62e3f337621398",
+    "runs/confirm_5cycle_4_r1_b5__single_000.json": "5c5fed01aeb8b2a272ccc0b96a49000d2484c780b31ca9ecc236a471f662439a",
+    "runs/confirm_5cycle_4_r1_b6__single_000.json": "fe620931421ece52670f49d1982f3bdf0e6016f0e81d23102e72a803ba53baf1",
+    "runs/confirm_5cycle_4_r2_b5__no_split.json": "923d8a44337c620421b257dd1b557f13e66c6dc71f00dad9cee88607a03ce098",
+    "runs/confirm_5cycle_4_r2_b5__single_000.json": "39f3db3f2b2e6fba270e903ca63a4c1c858369991eeb30fb548b12278ebac587",
+    "runs/confirm_5cycle_4_r2_b6__single_000.json": "1684285681250d8d776b795eb293a09d2a7e804ccdea594ff119a78ed856ec73",
+    "runs/confirm_5cycle_4_r3_b5__no_split.json": "31842a4e0affcffd710db329ca01ec933dd28214b207060fe15e419cdb1ef165",
+    "runs/confirm_5cycle_4_r3_b5__single_000.json": "35740fedb2acea57a167e4d3535127fba122a0d0fd61391e1fc9ce19f7a28a10",
+    "runs/confirm_5cycle_4_r3_b6__single_000.json": "8dd9c3926f51bd2b241c69f03e84cf5136ccff195f10f32cbb85baed32f8d036",
+    "runs/confirm_5cycle_5_r1_b5__no_split.json": "24cf47013d0f74f9cceb8a995d6338fb63444b8082a6845623efe18102c4b8ac",
+    "runs/confirm_5cycle_5_r1_b5__single_000.json": "5f543d4057ef860f71f49bfb29aea76c8ef9f28bec591d499f6142f5f5fe8d07",
+    "runs/confirm_5cycle_5_r2_b5__no_split.json": "04884c1140a1a375cb9a1667003b55bb36b8a0097850423ff0d4fdfff886f09c",
+    "runs/confirm_5cycle_5_r2_b5__single_000.json": "f647b27c20f2c30f2c0c024ef30bc61698c2cae5239bb3f5416f565c2dfb4609",
+    "runs/confirm_5cycle_5_r3_b5__no_split.json": "86577099796a1dcc81514c2fd03357562b606f1721f7bb41cd975e9ac9060f72",
+    "runs/confirm_5cycle_5_r3_b5__single_000.json": "b4e886ff6fddb93c7d1e9a2347714ac1c42e99a817d09cd5f2feb52c945e4f8c"
+  },
+  "audit_binding": "Passed audit binds analysis provenance, which binds manifest, summary and the complete current run inventory. All means are recomputed from verified run bytes.",
+  "interpretation": "The existing Amazon plan boxes and one-run historical timings are unchanged. Only three fresh confirmation means for generated no-split controls, selected generated splits and TopCats-selected transfers are overlaid. Native binary plans are not rerun or replaced. Selected means the best tested split, which may be slower than the no-split control. Failed/censored runs are excluded from these means.",
+  "cells": [
+    {
+      "query": "5cycle_1",
+      "source": "base",
+      "result_count": 353011407,
+      "selected_is_split": true,
+      "fallback_plan": "base__single_000",
+      "confirmations": {
+        "selected": {
+          "plan": "base__single_000",
+          "mean_seconds": 1.3722070359314482,
+          "seconds": [
+            1.3696725284680724,
+            1.3797120600938797,
+            1.3672365192323923
+          ],
+          "run_ids": [
+            "confirm_5cycle_1_r1_base__single_000",
+            "confirm_5cycle_1_r2_base__single_000",
+            "confirm_5cycle_1_r3_base__single_000"
+          ]
+        },
+        "control": {
+          "plan": "base__no_split",
+          "mean_seconds": 1.4244975006828706,
+          "seconds": [
+            1.3376305177807808,
+            1.3832225380465388,
+            1.552639446221292
+          ],
+          "run_ids": [
+            "confirm_5cycle_1_r1_base__no_split",
+            "confirm_5cycle_1_r2_base__no_split",
+            "confirm_5cycle_1_r3_base__no_split"
+          ]
+        },
+        "transfer": {
+          "plan": "b2__greedy_all",
+          "mean_seconds": 2.5502575232336917,
+          "seconds": [
+            2.5665796948596835,
+            2.561938210390508,
+            2.522254664450884
+          ],
+          "run_ids": [
+            "confirm_5cycle_1_r1_b2__greedy_all",
+            "confirm_5cycle_1_r2_b2__greedy_all",
+            "confirm_5cycle_1_r3_b2__greedy_all"
+          ]
+        }
+      }
+    },
+    {
+      "query": "5cycle_2",
+      "source": "base",
+      "result_count": 244606197,
+      "selected_is_split": true,
+      "fallback_plan": "base__no_split",
+      "confirmations": {
+        "selected": {
+          "plan": "base__single_000",
+          "mean_seconds": 1.367398703781267,
+          "seconds": [
+            1.483085603453219,
+            1.3709753165021539,
+            1.2481351913884282
+          ],
+          "run_ids": [
+            "confirm_5cycle_2_r1_base__single_000",
+            "confirm_5cycle_2_r2_base__single_000",
+            "confirm_5cycle_2_r3_base__single_000"
+          ]
+        },
+        "control": {
+          "plan": "base__no_split",
+          "mean_seconds": 1.1759188479433458,
+          "seconds": [
+            1.1169006675481796,
+            1.2334642745554447,
+            1.1773916017264128
+          ],
+          "run_ids": [
+            "confirm_5cycle_2_r1_base__no_split",
+            "confirm_5cycle_2_r2_base__no_split",
+            "confirm_5cycle_2_r3_base__no_split"
+          ]
+        },
+        "transfer": {
+          "plan": "base__single_000",
+          "mean_seconds": 1.367398703781267,
+          "seconds": [
+            1.483085603453219,
+            1.3709753165021539,
+            1.2481351913884282
+          ],
+          "run_ids": [
+            "confirm_5cycle_2_r1_base__single_000",
+            "confirm_5cycle_2_r2_base__single_000",
+            "confirm_5cycle_2_r3_base__single_000"
+          ]
+        }
+      }
+    },
+    {
+      "query": "5cycle_4",
+      "source": "b5",
+      "result_count": 168042647,
+      "selected_is_split": true,
+      "fallback_plan": "b5__no_split",
+      "confirmations": {
+        "selected": {
+          "plan": "b5__single_000",
+          "mean_seconds": 1.4708197470754385,
+          "seconds": [
+            1.4717530822381377,
+            1.4323561657220125,
+            1.5083499932661653
+          ],
+          "run_ids": [
+            "confirm_5cycle_4_r1_b5__single_000",
+            "confirm_5cycle_4_r2_b5__single_000",
+            "confirm_5cycle_4_r3_b5__single_000"
+          ]
+        },
+        "control": {
+          "plan": "b5__no_split",
+          "mean_seconds": 1.2908617819969852,
+          "seconds": [
+            1.310247796587646,
+            1.294414283707738,
+            1.267923265695572
+          ],
+          "run_ids": [
+            "confirm_5cycle_4_r1_b5__no_split",
+            "confirm_5cycle_4_r2_b5__no_split",
+            "confirm_5cycle_4_r3_b5__no_split"
+          ]
+        },
+        "transfer": {
+          "plan": "b6__single_000",
+          "mean_seconds": 1.6765254000201821,
+          "seconds": [
+            1.6935317134484649,
+            1.6597933052107692,
+            1.6762511814013124
+          ],
+          "run_ids": [
+            "confirm_5cycle_4_r1_b6__single_000",
+            "confirm_5cycle_4_r2_b6__single_000",
+            "confirm_5cycle_4_r3_b6__single_000"
+          ]
+        }
+      }
+    },
+    {
+      "query": "5cycle_5",
+      "source": "b5",
+      "result_count": 114006226,
+      "selected_is_split": true,
+      "fallback_plan": "b5__no_split",
+      "confirmations": {
+        "selected": {
+          "plan": "b5__single_000",
+          "mean_seconds": 1.498354043501119,
+          "seconds": [
+            1.5229453882202506,
+            1.5553605100139976,
+            1.4167562322691083
+          ],
+          "run_ids": [
+            "confirm_5cycle_5_r1_b5__single_000",
+            "confirm_5cycle_5_r2_b5__single_000",
+            "confirm_5cycle_5_r3_b5__single_000"
+          ]
+        },
+        "control": {
+          "plan": "b5__no_split",
+          "mean_seconds": 1.3353167055174708,
+          "seconds": [
+            1.2817918071523309,
+            1.3876362051814795,
+            1.3365221042186022
+          ],
+          "run_ids": [
+            "confirm_5cycle_5_r1_b5__no_split",
+            "confirm_5cycle_5_r2_b5__no_split",
+            "confirm_5cycle_5_r3_b5__no_split"
+          ]
+        },
+        "transfer": {
+          "plan": "b5__single_000",
+          "mean_seconds": 1.498354043501119,
+          "seconds": [
+            1.5229453882202506,
+            1.5553605100139976,
+            1.4167562322691083
+          ],
+          "run_ids": [
+            "confirm_5cycle_5_r1_b5__single_000",
+            "confirm_5cycle_5_r2_b5__single_000",
+            "confirm_5cycle_5_r3_b5__single_000"
+          ]
+        }
+      }
+    }
+  ],
+  "legacy_results_sha256": "df9acbcf80371d493b4ca9e42be770c47602707cedfa4a4cdee94c8eee21c9ba",
+  "legacy_metadata_sha256": "36c7b8b5c579e4a0e31e66322bff1ef183dea465b167e50d5a4aa7450e49a506",
+  "legacy_summary_policy": "Historical results and summaries remain unchanged; fresh Amazon means live in this sidecar.",
+  "plot_script_sha256": "2ead84b74a4c5d0ce1004a67d12ddd2278a0f20b3360eec44330ec28b845a715",
+  "figure_sha256": {
+    "runtime_spread.png": "04b9d7195b3b0d225b28a89b5cb58a7430216177b8bc87b39b4a8a0f9fb684e2",
+    "runtime_spread.pdf": "092d375fdf6ffb7e789d6384b0d7aee1feaef115ac3db70921d0e2990ada8436"
+  },
+  "topcats_panel_source": {
+    "experiment": "/data/wcoj_by_sql/experiments/chorded_fivecycles_pipeline_split_20261128_050450",
+    "artifact_sha256": {
+      "manifest.json": "ad83eac694372a015576009c63c3e5bf431f0f8b32a0ed88085b3f5e32f039d5",
+      "audit.json": "d8d8b050094a164220b92c79942b76c30a865474d7996089ca932bfca9253793",
+      "analysis_provenance.json": "cd261db4e4dec1639b330481cfec83a4d9afbea6f51a6f4216dcacfa376146e4",
+      "progress.json": "edc89da2a261af6a2cea36569e41ffcc9cab9200af067917ac0120d75a7810df",
+      "selected_baselines.json": "d3c2bb9f6ede85f8c94b68514d5d8222e03eca718e6c1ead6d37a4b4e5b003d0",
+      "pipeline_winners.json": "3921c9fa408c85ce47e7c31ffa84d6c27a970d9045aadace4039f805a274ce28",
+      "candidate_validation.json": "a2cf87aebca35d1a65c06961d71af7db16a569d13ee3777e5636371015b8a206",
+      "candidate_catalog.json": "4386eb6e49aab7089115cc3ebc80250f15f2d9e897e8b242d5eff7ef7fb02723"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "updated_at_utc": "2026-11-26T18:01:26.993967+00:00",
+  "updated_query": "3",
+  "dataset": "topcats",
+  "source_experiment": "/data/wcoj_by_sql/experiments/topcats_q3_full_unpinned_20261126_071801",
+  "previous_repository_files": "/data/wcoj_by_sql/experiments/topcats_q3_full_unpinned_20261126_071801/repository_before_q3_update",
+  "timing_by_query": {
+    "3": "SQL execution seconds; includes degree computation and materialization, excludes loading",
+    "other_queries": "Historical whole-process wall seconds"
+  },
+  "baseline_seconds": 411.553,
+  "input_rows": 28511807,
+  "input_sha256": "c41cf0d8c5c5231987d3a0c357d7eb65d47a65d760e60303467dfe5bfd55b816",
+  "duckdb_version": "1.3.0",
+  "threads": 32,
+  "memory_limit": "220GB",
+  "explicit_cpu_pinning": false,
+  "numa_operations": false,
+  "timeout_seconds": 900,
+  "repetitions": 1,
+  "plan_status_counts": {
+    "MEMORY_OUT": 26,
+    "NORMAL": 63,
+    "TIMEOUT": 11
+  },
+  "count": 4670767160,
+  "best_plans": [
+    {
+      "query": "3",
+      "family": "binary",
+      "plan": "3/37.sql",
+      "seconds": 41.176,
+      "successful_plans": 13
+    },
+    {
+      "query": "3",
+      "family": "wcoj",
+      "plan": "3/18.sql",
+      "seconds": 23.851,
+      "successful_plans": 50
+    }
+  ],
+  "generation_commands": [
+    ".venv/bin/python plot_robustness_boxplot.py robustness-test/results-topcats-15min.tsv --baseline robustness-test/baseline.tsv -o robustness-test/results-topcats-15min-boxplot.png",
+    ".venv/bin/python plot_robustness_boxplot.py robustness-test/results-topcats-15min.tsv --baseline robustness-test/baseline.tsv --filtered -o robustness-test/filtered/results-topcats-15min-boxplot.png"
+  ]
+}

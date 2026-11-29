@@ -224,3 +224,52 @@ cargo build --release --locked --manifest-path /tmp/flowlog-upstream-scaler/Carg
 ```
 
 计时包含 SQL parse、输入去重、degree、routing、中间 join 和 COUNT，排除 connection startup、输入加载和 SQL 生成；每次用新的 read-only connection。SQL 专用设置沿用本项目的 220GB limit、禁用 spilling，worker 数按上游改为 64。原 FlowLog 的内部计时和历史机器环境不等同于 SQL 设置，不能把二者时间直接当作同机加速比。箱线图表示不同 plans 的分布，每 plan 一次执行，不表示重复实验的置信区间。
+
+## Add completed pipeline experiments to the existing graph
+
+After the full TopCats experiment and its artifact audit finish successfully,
+append its four chorded-cycle families as a separate panel:
+
+```bash
+.venv/bin/python -m test_5cycle.plot_upstream \
+  --pipeline-experiment /data/wcoj_by_sql/experiments/chorded_fivecycles_pipeline_split_20261128_050450
+```
+
+This updates `upstream_results/runtime_spread.png` and `.pdf`. The existing
+Amazon and BerkStan samples remain intact. The added panel shows full TopCats
+with 32 threads; the historical panels retain their original 64-thread runs.
+All panels use raw seconds on a logarithmic axis, without normalization.
+
+TopCats boxes and small points show successful native `base`/`b*` screening
+executions. Separate markers show three fresh confirmation runs averaged for
+the selected native binary, generated no-split binary control (small gray
+squares), and selected automatic split. Censored budget stops
+and failures appear only as status markers at the top, never as completed
+runtimes. Counts and the number of completed screens appear below each query.
+The panel includes `5cycle_1`, `5cycle_2`, `5cycle_4`, and `5cycle_5`; it does not
+mix in earlier `5cycle_3` campaigns.
+
+`runtime_spread.pipeline.provenance.json` records the supplemental measurements,
+settings, timing scope, and source/run/figure hashes. Historical `results.jsonl`
+and its summaries retain their original samples. Calling the plotter without
+the optional flag keeps the original plotting behavior.
+
+To overlay the completed Amazon split experiment while retaining the TopCats
+panel, pass both experiment paths:
+
+```bash
+.venv/bin/python -m test_5cycle.plot_upstream \
+  --pipeline-experiment /data/wcoj_by_sql/experiments/chorded_fivecycles_pipeline_split_20261128_050450 \
+  --amazon-split-experiment /data/wcoj_by_sql/experiments/amazon_pipeline_split_20261128_175216
+```
+
+The Amazon overlay uses 64 threads on the full 3,387,388-edge graph. Historical
+native binary/base measurements are reused without rerunning them. Gray squares
+show the new generated no-split controls, purple markers the best tested split
+on each historical Amazon-best source, and teal circles the transferred
+TopCats-selected rewrite. Each new marker averages three fresh runs; historical
+boxes retain their original single execution per plan. A best tested split can
+be slower than its control. C1's selected window closes a four-cycle; C2/C4/C5
+split a local triangle. The English report and SQL are under the Amazon
+experiment directory. `runtime_spread.amazon_split.provenance.json` binds the
+overlay to the audited manifest, summary and run records.

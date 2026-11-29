@@ -9,6 +9,33 @@ usage() {
   echo "  -b: append queries/normal baselines for the selected datasets to baseline.tsv"
 }
 
+read_execution_time() {
+  local log_path=$1
+  execution_time="NA"
+  if [[ "$status" == "NORMAL" && "$exit_code" -ne 0 ]]; then
+    status="ERROR"
+  fi
+  if [[ "$status" == "NORMAL" ]]; then
+    execution_time=$(sed -nE 's/^Execution time: ([0-9]+(\.[0-9]+)?)s$/\1/p' "$log_path" | tail -n 1)
+    if [[ -z "$execution_time" ]]; then
+      echo "Missing query execution time in $log_path" >&2
+      status="ERROR"
+      execution_time="NA"
+    fi
+  fi
+}
+
+write_run_details() {
+  local log_path=$1
+  {
+    printf 'dataset\t%s\nsql_file\t%s\n' "$dataset" "$sql_file"
+    printf 'status\t%s\nexit_code\t%s\n' "$status" "$exit_code"
+    printf 'execution_seconds\t%s\n' "$execution_time"
+    awk -v start="$start_time" -v end="$end_time" \
+      'BEGIN { printf "process_wall_seconds\t%.3f\n", end - start }'
+  } > "${log_path}.meta.tsv"
+}
+
 datasets=()
 timeout_seconds="600"
 output=""
@@ -67,14 +94,15 @@ if [[ "$baseline" == true ]]; then
   fi
 
   for dataset in "${datasets[@]}"; do
-    log_file="${output%.tsv}-${dataset}.log"
     for query_type in $query_types; do
       sql_file="queries/normal/${query_type}.sql"
       [[ -f "$sql_file" ]] || continue
+      log_file="${output%.tsv}.logs/${dataset}/baseline/${query_type}.log"
+      mkdir -p "$(dirname "$log_file")"
 
       start_time=$(date +%s.%N)
       timeout --signal=TERM --kill-after=10s "${timeout_seconds}s" \
-        uv run python run_sql.py "$sql_file" -d "$dataset" \
+        uv run python -u run_sql.py "$sql_file" -d "$dataset" \
           --timeout "$timeout_seconds" > "$log_file" 2>&1
       exit_code=$?
       end_time=$(date +%s.%N)
@@ -91,13 +119,13 @@ if [[ "$baseline" == true ]]; then
         fi
       fi
 
-      execution_time=$(awk -v start="$start_time" -v end="$end_time" 'BEGIN { printf "%.3f", end - start }')
+      read_execution_time "$log_file"
+      write_run_details "$log_file"
       printf '%s\t%s\t%s\t%s\n' \
         "$dataset" "${query_type}.sql" "$status" "$execution_time" >> "$output"
       printf '%s/%s: %s (%ss)\n' \
         "$dataset" "${query_type}.sql" "$status" "$execution_time"
     done
-    rm -f "$log_file"
   done
 
   echo "Baseline results appended to $output"
@@ -126,8 +154,8 @@ if [[ -z "$output" ]]; then
 fi
 
 mkdir -p "$(dirname "$output")"
+declare -A completed_queries=()
 if [[ "$resume" == true && -f "$output" ]]; then
-  declare -A completed_queries
   while IFS=$'\t' read -r family query status execution_time; do
     [[ "$family" == "family" ]] && continue
     completed_queries["$family/$query"]="$status"
@@ -140,14 +168,15 @@ declare -A status_counts=([NORMAL]=0 [TIMEOUT]=0 [MEMORY_OUT]=0)
 for family in binary wcoj; do
   for query_type in $query_types; do
     while IFS= read -r sql_file; do
-    log_file="${output%.tsv}.log"
     query_name=${sql_file#robustness-test/"$family"/}
     if [[ "$resume" == true && -n "${completed_queries[$family/$query_name]+x}" ]]; then
       continue
     fi
+    log_file="${output%.tsv}.logs/${dataset}/${family}/${query_name%.sql}.log"
+    mkdir -p "$(dirname "$log_file")"
     start_time=$(date +%s.%N)
     timeout --signal=TERM --kill-after=10s "${timeout_seconds}s" \
-      uv run python run_sql.py "$sql_file" -d "$dataset" --timeout "$timeout_seconds" > "$log_file" 2>&1
+      uv run python -u run_sql.py "$sql_file" -d "$dataset" --timeout "$timeout_seconds" > "$log_file" 2>&1
     exit_code=$?
     end_time=$(date +%s.%N)
 
@@ -162,7 +191,8 @@ for family in binary wcoj; do
         status="ERROR"
       fi
     fi
-    execution_time=$(awk -v start="$start_time" -v end="$end_time" 'BEGIN { printf "%.3f", end - start }')
+    read_execution_time "$log_file"
+    write_run_details "$log_file"
     printf '%s\t%s\t%s\t%s\n' "$family" "$query_name" "$status" "$execution_time" >> "$output"
     if [[ -n "${status_counts[$status]+x}" ]]; then
       status_counts[$status]=$((status_counts[$status] + 1))
@@ -172,7 +202,6 @@ for family in binary wcoj; do
   done
 done
 
-rm -f "${output%.tsv}.log"
 printf 'NORMAL: %s\n' "${status_counts[NORMAL]}"
 printf 'TIMEOUT: %s\n' "${status_counts[TIMEOUT]}"
 printf 'MEMORY_OUT: %s\n' "${status_counts[MEMORY_OUT]}"

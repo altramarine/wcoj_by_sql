@@ -8,7 +8,7 @@ skitters	4cycle.sql	NORMAL	7.103
 skitters	6.sql	MEMORY_OUT	61.332
 topcats	1.sql	NORMAL	338.980
 topcats	2.sql	NORMAL	62.178
-topcats	3.sql	NORMAL	419.720
+topcats	3.sql	NORMAL	411.553
 topcats	3cycle.sql	NORMAL	8.174
 topcats	4.sql	TIMEOUT	910.006
 topcats	4cycle.sql	NORMAL	61.368
