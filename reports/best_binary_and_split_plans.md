@@ -1,14 +1,15 @@
 # Fastest recorded binary and split plans
 
-Inventory of our chat and the saved experiments through 2026-11-30. All times are in seconds unless marked ms. This document records the tested winners and the original fastest binary comparators. The C1 two-case follow-up adds fresh measurements; other entries retain their linked historical campaigns. No global optimum is claimed.
+Inventory of our chat and the saved experiments through 2026-11-30. All times are in seconds unless marked ms. This document records the tested winners and the original fastest binary comparators. The `5cycle+1edge` two-case follow-up adds fresh measurements; other entries retain their linked historical campaigns. No global optimum is claimed.
 
 The main sections cover the five full-TopCats chorded five-cycles, then robustness 4cycle/Q2/Q3/Q4. The original eight-query Amazon/BerkStan campaign follows with complete producer definitions.
 
+- [Query names](#query-names)
 - [Full TopCats overview](#full-topcats-overview)
 - [Full TopCats chorded plans](#full-topcats-chorded-plans)
-- [5cycle_1](#5cycle_1) · [5cycle_2](#5cycle_2) · [5cycle_4](#5cycle_4) · [5cycle_5](#5cycle_5)
-- [5cycle_1: LPBound-selected plan](#automatically-selected-lpbound-plan-original-input-norms-only)
-- [5cycle_3: original base and three local splits](#5cycle_3-three-triangles)
+- [5cycle+1edge](#5cycle1edge) · [5cycle+2edges_disjoint](#5cycle2edges_disjoint) · [5cycle+3edges](#5cycle3edges) · [5cycle+4edges](#5cycle4edges)
+- [5cycle+1edge: LPBound-selected plan](#automatically-selected-lpbound-plan-original-input-norms-only)
+- [5cycle+2edges_shared: original base and three local splits](#5cycle2edges_shared-three-triangles)
 - [Four-cycle and robustness queries 2, 3, 4](#four-cycle-and-robustness-queries-2-3-4)
 - [Original eight-query campaign and complete historical plan library](#original-eight-query-upstream-campaign-all-historical-winners)
 
@@ -20,21 +21,33 @@ Trees use the requested centered ASCII layout. Left/right positions preserve the
 
 Main TopCats winner rows prefer completed repeated measurements. Means, medians, single screens and instrumented profiles remain labeled. An earlier faster record remains included even if a newer LP plan is slower. Sharing policies and input layouts changed across campaigns, so the overview is a historical inventory, not a new paired speedup experiment. Original queries are set-valued directed-graph match counts; there is no extra distinct-vertex restriction.
 
+### Query names
+
+All five queries contain the directed cycle `a -> b -> c -> d -> e -> a`. Names give the number of additional original query edges. For the two seven-edge queries, `disjoint` means the extra edges have no common endpoint; `shared` means they share endpoint c. These are different undirected topologies: their degree sequences are (3,3,3,3,2) and (4,3,3,2,2), respectively. Source file paths retain the original experiment IDs shown below.
+
+| Query name | Original experiment ID | Additional edges |
+|---|---|---|
+| 5cycle+1edge | `5cycle_1` | R6(a,c) |
+| 5cycle+2edges_disjoint | `5cycle_2` | R6(a,c), R7(b,d) |
+| 5cycle+2edges_shared | `5cycle_3` | R6(a,c), R7(c,e) |
+| 5cycle+3edges | `5cycle_4` | R6(a,c), R7(b,d), R8(c,e) |
+| 5cycle+4edges | `5cycle_5` | R6(a,c), R7(b,d), R8(c,e), R9(d,a) |
+
 ## Full TopCats overview
 
 Full 28,511,807-edge TopCats; DuckDB 1.3.0, 32 threads, 220GB. Each entry below has three successful runs. The original-binary column gives its campaign mean; the following two columns show mean and median. No CPU binding or NUMA changes were introduced in these campaigns.
 
 | Query | Original fastest binary label / mean | Best later no-split mean / median | Best split mean / median |
 |---|---|---:|---:|
-| 5cycle_1 | b2: 521.194143 | 70.275469 / 70.218707 | 38.263555 / 39.416735 |
-| 5cycle_2 | base: 78.659828 | 61.393444 / 62.806018 | 65.982719 / 66.281294 |
-| 5cycle_3 | base: 32.836516 | 27.670950 / 27.452614 | 18.723647 / 18.875017 |
-| 5cycle_4 | b6: 42.198317 | 30.571737 / 30.546796 | 35.758832 / 35.044332 |
-| 5cycle_5 | b5: 31.867075 | 31.249295 / 30.903906 | 25.350616 / 25.620424 |
+| 5cycle+1edge | b2: 521.194143 | 70.275469 / 70.218707 | 38.263555 / 39.416735 |
+| 5cycle+2edges_disjoint | base: 78.659828 | 61.393444 / 62.806018 | 65.982719 / 66.281294 |
+| 5cycle+2edges_shared | base: 32.836516 | 27.670950 / 27.452614 | 18.723647 / 18.875017 |
+| 5cycle+3edges | b6: 42.198317 | 30.571737 / 30.546796 | 35.758832 / 35.044332 |
+| 5cycle+4edges | b5: 31.867075 | 31.249295 / 30.903906 | 25.350616 / 25.620424 |
 
-For C1, the 70.275469s no-split winner allows extra semijoins; its pure-binary control is 88.450232s mean. Its new inner two-case split is 39.416735s median; the old 155.48s b2 split is retained below as historical evidence. For C2, a root-side swap also completed an instrumented single run at 40.940180s, separately drawn below; it has not received three fresh timing repetitions. For C4, the new composite split is 38.622227s median and does not displace the earlier 35.758832s-mean/35.044332s-median split. The new fixed R1-first plan is the faster no-split plan at 30.546796s median.
+For `5cycle+1edge`, the 70.275469s no-split winner allows extra semijoins; its pure-binary control is 88.450232s mean. Its new inner two-case split is 39.416735s median; the old 155.48s b2 split is retained below as historical evidence. For `5cycle+2edges_disjoint`, a root-side swap also completed an instrumented single run at 40.940180s, separately drawn below; it has not received three fresh timing repetitions. For `5cycle+3edges`, the new composite split is 38.622227s median and does not displace the earlier 35.758832s-mean/35.044332s-median split. The new fixed R1-first plan is the faster no-split plan at 30.546796s median.
 
-The old C3 three-local implementation uses the historical shared physical Arc producer. The later implementation keeping R1…R7 logically distinct measured 19.92s median with exact-producer sharing; its tree and producer policy are discussed in the C3 section. These two implementations are not assigned the same measurement.
+The old `5cycle+2edges_shared` three-local implementation uses the historical shared physical Arc producer. The later implementation keeping R1…R7 logically distinct measured 19.92s median with exact-producer sharing; its tree and producer policy are discussed in the `5cycle+2edges_shared` section. These two implementations are not assigned the same measurement.
 
 ## Full TopCats chorded plans
 
@@ -46,14 +59,14 @@ Input database: [topcats.duckdb](/data/wcoj_by_sql/datasets/topcats/topcats.duck
 
 | Query | Original native (mean3 / RSS max) | Best confirmed no-split (mean3 / RSS max) | Best confirmed split (mean3 / RSS max) |
 |---|---|---|---|
-| 5cycle_1 | b2: 521.194143s / 52.979378GiB | integrated_dp: 70.275469s / 133.743515GiB | inner_two_case: 38.263555s / 34.558586GiB |
-| 5cycle_2 | base: 78.659828s / 155.334484GiB | binary: 61.393444s / 134.117294GiB | base__single_000: 65.982719s / 138.440144GiB |
-| 5cycle_4 | b6: 42.198317s / 12.880222GiB | unsplit_r1_first: 30.571737s / 13.464157GiB | b6__single_000: 35.758832s / 13.921730GiB |
-| 5cycle_5 | b5: 31.867075s / 73.440624GiB | b5__no_split: 31.249295s / 67.499439GiB | b5__single_000: 25.350616s / 68.512447GiB |
+| 5cycle+1edge | b2: 521.194143s / 52.979378GiB | integrated_dp: 70.275469s / 133.743515GiB | inner_two_case: 38.263555s / 34.558586GiB |
+| 5cycle+2edges_disjoint | base: 78.659828s / 155.334484GiB | binary: 61.393444s / 134.117294GiB | base__single_000: 65.982719s / 138.440144GiB |
+| 5cycle+3edges | b6: 42.198317s / 12.880222GiB | unsplit_r1_first: 30.571737s / 13.464157GiB | b6__single_000: 35.758832s / 13.921730GiB |
+| 5cycle+4edges | b5: 31.867075s / 73.440624GiB | b5__no_split: 31.249295s / 67.499439GiB | b5__single_000: 25.350616s / 68.512447GiB |
 
-“No split” can contain SEMI JOIN. It does not mean semijoin-free pure binary, and it does not mean no sharing. C1’s70.275469s winner contains an additional R6 constraint; its88.450232s pure-binary control is shown separately. C2’s40.940180s swapped-root diagnostic is faster but is n=1 with profiling, so it is listed separately rather than replacing the confirmed61.393444s no-split result.
+“No split” can contain SEMI JOIN. It does not mean semijoin-free pure binary, and it does not mean no sharing. `5cycle+1edge`’s 70.275469s winner contains an additional R6 constraint; its88.450232s pure-binary control is shown separately. `5cycle+2edges_disjoint`’s 40.940180s swapped-root diagnostic is faster but is n=1 with profiling, so it is listed separately rather than replacing the confirmed61.393444s no-split result.
 
-### 5cycle_1
+### 5cycle+1edge
 
 ```datalog
 q(a,b,c,d,e) :- R1(a,b), R2(b,c), R3(c,d), R4(d,e), R5(e,a), R6(a,c).
@@ -319,7 +332,7 @@ Actual materialized CTEs from the saved compilation metadata: `p000_source`, `p0
 
 There are two local windows: the canonical triangle producer P1 and the outer four-cycle/path window. P1 is materialized, and its DISTINCT(a,c) projection P2 is also materialized after splitting because degree setup/branches reuse it. The second split compares the R5 extension degree at e against the projection P2 extension degree at c; it does not substitute the base R6 degree.
 
-### 5cycle_2
+### 5cycle+2edges_disjoint
 
 ```datalog
 q(a,b,c,d,e) :- R1(a,b), R2(b,c), R3(c,d), R4(d,e), R5(e,a), R6(a,c), R7(b,d).
@@ -431,7 +444,7 @@ Missing keys have degree0 and ties choose the first branch. Both ordered joins/c
 
 Actual materialized CTEs from the saved compilation metadata: `p000_source`, `p004_degree_first`, `p005_degree_second`, `p006_route`.
 
-### 5cycle_4
+### 5cycle+3edges
 
 ```datalog
 q(a,b,c,d,e) :- R1(a,b), R2(b,c), R3(c,d), R4(d,e), R5(e,a), R6(a,c), R7(b,d), R8(c,e).
@@ -571,7 +584,7 @@ T(a,c,e) is split by `deg_R1(ab|a) <= deg_R4(de|e)`. First case: `((T1 JOIN_a R1
 
 Mean 37.005660s; median 38.622227s; peak RSS max 22.640270GiB. This loses to the earlier b6 local-triangle split35.758832s mean/35.044332s median, and to its own fixed R1-first control30.546796s median. It remains a hand-written experiment rather than automatic optimizer success. [Complete composite report](/data/wcoj_by_sql/experiments/topcats_c4_composite_split_20261130_195229/analysis.md).
 
-### 5cycle_5
+### 5cycle+4edges
 
 ```datalog
 q(a,b,c,d,e) :- R1(a,b), R2(b,c), R3(c,d), R4(d,e), R5(e,a), R6(a,c), R7(b,d), R8(c,e), R9(d,a).
@@ -712,13 +725,13 @@ Only the canonical triangle producer is split. Its complete union is materialize
 ### Evidence and interpretation limits
 
 - Original native and earlier pipeline confirmations: [summary.json](/data/wcoj_by_sql/experiments/chorded_fivecycles_pipeline_split_20261128_050450/summary.json), saved SQL/documents/metadata under the same folder.
-- C1 fixed smaller-build campaign: [summary.json](/data/wcoj_by_sql/experiments/lpbound_c1_fixed_small_build_20261129/summary.json); directions explicitly use earlier profile facts.
+- `5cycle+1edge` fixed smaller-build campaign: [summary.json](/data/wcoj_by_sql/experiments/lpbound_c1_fixed_small_build_20261129/summary.json); directions explicitly use earlier profile facts.
 - Independent-input LP comparisons: [summary.json](/data/wcoj_by_sql/experiments/lpbound_semijoin_no_sharing_20261129_000145/summary.json).
 - Latest automatic subtree experiments: [analysis.md](/data/wcoj_by_sql/experiments/topcats_other_subtrees_20261130_0548/analysis.md). Slower later results do not replace older faster winners.
 - Exact original measurements and plan sources are linked next to each winner; the historical native producer library follows below.
 - Cross-campaign sharing policies differ; do not form an unqualified same-run speedup from this historical winner table. No SQL, LP, benchmark, or tests were executed to produce this inventory.
 
-## 5cycle_3: three triangles
+## 5cycle+2edges_shared: three triangles
 
 ```datalog
 Q(a,b,c,d,e) :- R1(a,b), R2(b,c), R3(c,d), R4(d,e), R5(e,a), R6(a,c), R7(c,e).
@@ -1439,30 +1452,30 @@ Every family contains the directed cycle `R1(a,b), R2(b,c), R3(c,d), R4(d,e), R5
 | Query | Additional atoms |
 |---|---|
 | 5cycle | none |
-| 5cycle_1 | R6(a,c) |
-| 5cycle_2 | R6(a,c), R7(b,d) |
-| 5cycle_3 | R6(a,c), R7(c,e) |
-| 5cycle_4 | R6(a,c), R7(b,d), R8(c,e) |
-| 5cycle_5 | R6(a,c), R7(b,d), R8(c,e), R9(d,a) |
+| 5cycle+1edge | R6(a,c) |
+| 5cycle+2edges_disjoint | R6(a,c), R7(b,d) |
+| 5cycle+2edges_shared | R6(a,c), R7(c,e) |
+| 5cycle+3edges | R6(a,c), R7(b,d), R8(c,e) |
+| 5cycle+4edges | R6(a,c), R7(b,d), R8(c,e), R9(d,a) |
 | 5clique | R6(a,c), R7(b,d), R8(c,e), R9(d,a), R10(e,b) |
 | 5starfish | R6(a,f), R7(b,f), R8(c,f), R9(d,f), R10(e,f) |
 
 | Query | Dataset | Original fastest b* | b* seconds | base seconds | Fastest historical split | Split seconds |
 |---|---|---|---:|---:|---|---:|
 | 5cycle | amazon (1) | [b1](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle/b1.sql) | 7.186346 | 1.683068 | [h3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle/h3.sql) | 2.636632 |
-| 5cycle_1 | amazon (1) | [b3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_1/b3.sql) | 1.636023 | 1.523286 | [h3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_1/h3.sql) | 1.161913 |
-| 5cycle_2 | amazon (1) | [b2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/b2.sql) | 1.872217 | 1.271390 | [h9r](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/h9r.sql) | 1.261763 |
-| 5cycle_3 | amazon (1) | [b3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/b3.sql) | 2.472249 | 1.051185 | [h3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/h3.sql) | 1.652005 |
-| 5cycle_4 | amazon (1) | [b5](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_4/b5.sql) | 1.312002 | 2.569069 | [h2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_4/h2.sql) | 1.521449 |
-| 5cycle_5 | amazon (1) | [b5](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/b5.sql) | 1.193477 | 1.359951 | [h4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/h4.sql) | 1.025263 |
+| 5cycle+1edge | amazon (1) | [b3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_1/b3.sql) | 1.636023 | 1.523286 | [h3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_1/h3.sql) | 1.161913 |
+| 5cycle+2edges_disjoint | amazon (1) | [b2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/b2.sql) | 1.872217 | 1.271390 | [h9r](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/h9r.sql) | 1.261763 |
+| 5cycle+2edges_shared | amazon (1) | [b3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/b3.sql) | 2.472249 | 1.051185 | [h3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/h3.sql) | 1.652005 |
+| 5cycle+3edges | amazon (1) | [b5](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_4/b5.sql) | 1.312002 | 2.569069 | [h2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_4/h2.sql) | 1.521449 |
+| 5cycle+4edges | amazon (1) | [b5](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/b5.sql) | 1.193477 | 1.359951 | [h4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/h4.sql) | 1.025263 |
 | 5clique | amazon (1) | [b4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5clique/b4.sql) | 2.273239 | 1.553217 | [h4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5clique/h4.sql) | 2.569721 |
 | 5starfish | amazon (1) | [b3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5starfish/b3.sql) | 3.709582 | no base | [h1](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5starfish/h1.sql) | 3.862831 |
 | 5cycle | berkstan (0.3) | [b1](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle/b1.sql) | 3.205517 | 0.871603 | [h3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle/h3.sql) | 1.687536 |
-| 5cycle_1 | berkstan (0.3) | [b3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_1/b3.sql) | 1.343509 | 1.629425 | [h3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_1/h3.sql) | 1.239924 |
-| 5cycle_2 | berkstan (0.3) | [b4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/b4.sql) | 3.605545 | 1.234750 | [h9](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/h9.sql) | 0.912690 |
-| 5cycle_3 | berkstan (0.3) | [b2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/b2.sql) | 2.263199 | 1.313224 | [h2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/h2.sql) | 2.295660 |
-| 5cycle_4 | berkstan (0.3) | [b5](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_4/b5.sql) | 1.855047 | 4.719862 | [h2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_4/h2.sql) | 2.515578 |
-| 5cycle_5 | berkstan (0.3) | [b2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/b2.sql) | 2.755842 | 2.548785 | [h4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/h4.sql) | 1.749873 |
+| 5cycle+1edge | berkstan (0.3) | [b3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_1/b3.sql) | 1.343509 | 1.629425 | [h3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_1/h3.sql) | 1.239924 |
+| 5cycle+2edges_disjoint | berkstan (0.3) | [b4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/b4.sql) | 3.605545 | 1.234750 | [h9](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/h9.sql) | 0.912690 |
+| 5cycle+2edges_shared | berkstan (0.3) | [b2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/b2.sql) | 2.263199 | 1.313224 | [h2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/h2.sql) | 2.295660 |
+| 5cycle+3edges | berkstan (0.3) | [b5](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_4/b5.sql) | 1.855047 | 4.719862 | [h2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_4/h2.sql) | 2.515578 |
+| 5cycle+4edges | berkstan (0.3) | [b2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/b2.sql) | 2.755842 | 2.548785 | [h4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/h4.sql) | 1.749873 |
 | 5clique | berkstan (0.3) | [b4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5clique/b4.sql) | 16.784703 | 3.657433 | [h4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5clique/h4.sql) | 5.443285 |
 | 5starfish | berkstan (0.15) | [b3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5starfish/b3.sql) | 1.049514 | no base | [h1](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5starfish/h1.sql) | 1.200458 |
 
@@ -1638,9 +1651,9 @@ P4(a,b,c)       P6(c,d,e)                        P4(a,b,c)       E(c,d)
 
 Final: COUNT consumes `P7`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-### 5cycle_1
+### 5cycle+1edge
 
-#### 5cycle_1/base
+#### 5cycle+1edge/base
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -1690,7 +1703,7 @@ P1(a,c,d,e)         P2(a,b,c)
 
 Final: COUNT consumes `P3`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-#### 5cycle_1/b3
+#### 5cycle+1edge/b3
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -1738,7 +1751,7 @@ P1(a,b,c)         P2(c,d,a)
 
 Final: COUNT consumes `P3`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-#### 5cycle_1/h3
+#### 5cycle+1edge/h3
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -1827,9 +1840,9 @@ P4(a,b,c)       E(c,d)
 
 Final: COUNT consumes `P6`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-### 5cycle_2
+### 5cycle+2edges_disjoint
 
-#### 5cycle_2/base
+#### 5cycle+2edges_disjoint/base
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -1899,7 +1912,7 @@ P3(a,b,c,d)         P4(d,e,a)
 
 Final: COUNT consumes `P5`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-#### 5cycle_2/b2
+#### 5cycle+2edges_disjoint/b2
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -1967,7 +1980,7 @@ P3(a,b,c,d)         P4(d,e,a)
 
 Final: COUNT consumes `P5`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-#### 5cycle_2/h9r
+#### 5cycle+2edges_disjoint/h9r
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -2071,7 +2084,7 @@ P4(a,b,c)         P5(b,c,d)
 
 Final: COUNT consumes `P7`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-#### 5cycle_2/b4
+#### 5cycle+2edges_disjoint/b4
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -2143,7 +2156,7 @@ P4(a,b,c,d,e)         E(b,d)
 
 Final: COUNT consumes `P5`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-#### 5cycle_2/h9
+#### 5cycle+2edges_disjoint/h9
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -2240,9 +2253,9 @@ P2(a,b,c)         P4(b,c,d)
 
 Final: COUNT consumes `P6`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-### 5cycle_3
+### 5cycle+2edges_shared
 
-#### 5cycle_3/base
+#### 5cycle+2edges_shared/base
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -2305,7 +2318,7 @@ P1(a,b,c)         P2(a,c,e)
 
 Final: COUNT consumes `P4`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-#### 5cycle_3/b3
+#### 5cycle+2edges_shared/b3
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -2390,7 +2403,7 @@ P1(a,b,c)       P5(c,d,e)
 
 Final: COUNT consumes `P6`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-#### 5cycle_3/h3
+#### 5cycle+2edges_shared/h3
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -2522,7 +2535,7 @@ P5(a,b,c)       P5(c,d,e)
 
 Final: COUNT consumes `P9`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-#### 5cycle_3/b2
+#### 5cycle+2edges_shared/b2
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -2572,7 +2585,7 @@ P1(a,b,c)           P2(a,b,e,c)
 
 Final: COUNT consumes `P3`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-#### 5cycle_3/h2
+#### 5cycle+2edges_shared/h2
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -2779,9 +2792,9 @@ P4(a,b,c)       P13(c,d,e)
 
 Final: COUNT consumes `P14`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-### 5cycle_4
+### 5cycle+3edges
 
-#### 5cycle_4/base
+#### 5cycle+3edges/base
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -2859,7 +2872,7 @@ P1(a,b,c)         P2(b,c,d)
 
 Final: COUNT consumes `P5`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-#### 5cycle_4/b5
+#### 5cycle+3edges/b5
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -2918,7 +2931,7 @@ P3(a,b,c,d,e)         E(c,e)
 
 Final: COUNT consumes `P4`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-#### 5cycle_4/h2
+#### 5cycle+3edges/h2
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -3007,9 +3020,9 @@ P5(a,b,c,d,e)         E(e,a)
 
 Final: COUNT consumes `P6`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-### 5cycle_5
+### 5cycle+4edges
 
-#### 5cycle_5/base
+#### 5cycle+4edges/base
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -3090,7 +3103,7 @@ P5(a,b,c,d,e)         E(c,e)
 
 Final: COUNT consumes `P6`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-#### 5cycle_5/b5
+#### 5cycle+4edges/b5
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -3136,7 +3149,7 @@ P2(a,b,c,d)           P2(c,d,e,a)
 
 Final: COUNT consumes `P3`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-#### 5cycle_5/h4
+#### 5cycle+4edges/h4
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -3225,7 +3238,7 @@ P5(a,b,c,d,e)         E(c,e)
 
 Final: COUNT consumes `P6`. Degree-attachment joins are shown in the routing definitions; tagged routing can share only an identical complete positive body while retaining the complementary guards. Physical MATERIALIZED route CTE names remain available in the linked SQL.
 
-#### 5cycle_5/b2
+#### 5cycle+4edges/b2
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
@@ -3811,4 +3824,4 @@ Final: COUNT consumes `P11`. Degree-attachment joins are shown in the routing de
 
 The current conversation was scanned for original claims, later corrections and deleted experiment references. Saved SQL, plan documents, run summaries, source hashes and report metadata were then used to recover plan identities and ordering. The historical native library independently checked all 28 selected source/SQL pairs and all 176 reachable rule branches against the original records. The five-cycle and robustness sections retain their explicit uncertainties rather than filling missing measurements with estimates.
 
-The original inventory was read-only. Its C1 two-case correction appends a new, separately recorded benchmark campaign and fixture validation; the C1 section also includes the previously selected automatic LPBound plan. Report generation itself reads saved artifacts and changes no frozen SQL, plan, or result records. OOM, timeout, incomplete and unverified measurements remain failures or qualified observations. Performance is not inferred from an LP work score.
+The original inventory was read-only. Its `5cycle+1edge` two-case correction appends a new, separately recorded benchmark campaign and fixture validation; the `5cycle+1edge` section also includes the previously selected automatic LPBound plan. Report generation itself reads saved artifacts and changes no frozen SQL, plan, or result records. OOM, timeout, incomplete and unverified measurements remain failures or qualified observations. Performance is not inferred from an LP work score.
