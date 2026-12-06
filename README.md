@@ -10,6 +10,12 @@ run.sh
 
 ## Paper datasets
 
+`setup.sh` reuses an active `/data` mount or mounts it using `/etc/fstab`.
+For automatic mounting after reboot, add an `/etc/fstab` entry for `/data`
+using the filesystem UUID. Without an entry, setup tries `/dev/nvme0n1`.
+Set `DATA_DEVICE` if the existing filesystem is on another device or partition.
+Initialize a confirmed new disk separately before running setup.
+
 `setup.sh` calls `load_datasets.sh` to copy existing files from the repository's
 `datasets/` directory and download any missing datasets among all ten supported
 datasets (including Twitter-2010). To run this step separately:

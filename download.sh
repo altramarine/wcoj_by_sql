@@ -154,7 +154,7 @@ download_dataset() {
       download_and_convert \
         "cit-Patents" \
         "https://snap.stanford.edu/data/cit-Patents.txt.gz" \
-        16518947
+        16518948
       ;;
     epinions)
       download_and_convert \

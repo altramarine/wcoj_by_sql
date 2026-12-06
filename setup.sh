@@ -3,10 +3,28 @@ set -euo pipefail
 
 REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
-sudo mkdir -p /data
+DATA_DEVICE="${DATA_DEVICE:-/dev/nvme0n1}"
+
 if ! mountpoint -q /data; then
-  # Mount an existing filesystem; disk formatting must be done separately.
-  sudo mount /dev/nvme0n1 /data
+  sudo mkdir -p /data
+  if findmnt --fstab --mountpoint /data >/dev/null; then
+    sudo mount /data
+  else
+    if [[ ! -b "$DATA_DEVICE" ]]; then
+      printf 'Cannot mount /data: block device %s is unavailable. Set DATA_DEVICE or configure /data in /etc/fstab.\n' "$DATA_DEVICE" >&2
+      exit 1
+    fi
+    if ! sudo blkid --probe --match-tag TYPE --match-tag USAGE --output export "$DATA_DEVICE" | grep -Fx 'USAGE=filesystem' >/dev/null; then
+      printf 'Cannot mount /data: no mountable filesystem detected on %s. Select the existing filesystem device or initialize a confirmed new disk separately.\n' "$DATA_DEVICE" >&2
+      exit 1
+    fi
+    sudo mount "$DATA_DEVICE" /data
+  fi
+fi
+
+if ! mountpoint -q /data; then
+  echo 'Cannot continue: /data is not mounted.' >&2
+  exit 1
 fi
 sudo chmod 777 /data
 
