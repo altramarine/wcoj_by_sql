@@ -1,52 +1,44 @@
 #!/usr/bin/env bash
 set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
-REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-
-DATA_DEVICE="${DATA_DEVICE:-/dev/nvme0n1}"
-
-if ! mountpoint -q /data; then
-  sudo mkdir -p /data
-  if findmnt --fstab --mountpoint /data >/dev/null; then
-    sudo mount /data
-  else
-    if [[ ! -b "$DATA_DEVICE" ]]; then
-      printf 'Cannot mount /data: block device %s is unavailable. Set DATA_DEVICE or configure /data in /etc/fstab.\n' "$DATA_DEVICE" >&2
-      exit 1
-    fi
-    if ! sudo blkid --probe --match-tag TYPE --match-tag USAGE --output export "$DATA_DEVICE" | grep -Fx 'USAGE=filesystem' >/dev/null; then
-      printf 'Cannot mount /data: no mountable filesystem detected on %s. Select the existing filesystem device or initialize a confirmed new disk separately.\n' "$DATA_DEVICE" >&2
-      exit 1
-    fi
-    sudo mount "$DATA_DEVICE" /data
-  fi
+if [[ ! -d /data ]]; then
+  sudo install -d -m 0755 -- /data
 fi
-
-if ! mountpoint -q /data; then
-  echo 'Cannot continue: /data is not mounted.' >&2
+if ! mountpoint -q /data && findmnt --fstab --mountpoint /data >/dev/null; then
+  sudo mount /data
+fi
+export DATASET_DIR="${DATASET_DIR:-/data/wcoj_by_sql/datasets}"
+if [[ ! -d "$DATASET_DIR" ]] && ! mkdir -p -- "$DATASET_DIR" 2>/dev/null; then
+  sudo install -d -m 0755 -o "$(id -u)" -g "$(id -g)" -- "$DATASET_DIR"
+fi
+if [[ ! -w "$DATASET_DIR" || ! -x "$DATASET_DIR" ]]; then
+  printf 'Write and search access required in %s\n' "$DATASET_DIR" >&2
   exit 1
 fi
-sudo chmod 777 /data
 
-bash "$REPO_DIR/scripts/load_datasets.sh"
-
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-
-curl -LsSf https://astral.sh/uv/install.sh | sh
-source $HOME/.local/bin/env
-
-cd "$REPO_DIR"
+sudo apt-get update
+sudo apt-get install -y build-essential ca-certificates cmake curl default-jre \
+  gzip liblog4j2-java numactl pkg-config tar tmux tree util-linux wget
+export PATH="${CARGO_HOME:-$HOME/.cargo}/bin:$HOME/.local/bin:$PATH"
+if ! command -v rustup >/dev/null; then
+  curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs |
+    sh -s -- -y --default-toolchain stable --profile minimal
+fi
+if ! command -v just >/dev/null; then
+  rustup toolchain install stable --profile minimal
+  cargo +stable install --locked just
+fi
+if ! command -v uv >/dev/null; then
+  curl -fsSL https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh
+fi
 uv python install 3.12
-uv sync
+uv sync --locked --python 3.12
+uv run --no-sync python -c 'import duckdb; assert duckdb.sql("SELECT 1").fetchone() == (1,)'
 
-
-wget -qO - 'https://proget.makedeb.org/debian-feeds/prebuilt-mpr.pub' | gpg --dearmor | sudo tee /usr/share/keyrings/prebuilt-mpr-archive-keyring.gpg 1> /dev/null
-echo "deb [arch=all,$(dpkg --print-architecture) signed-by=/usr/share/keyrings/prebuilt-mpr-archive-keyring.gpg] https://proget.makedeb.org prebuilt-mpr $(lsb_release -cs)" | sudo tee /etc/apt/sources.list.d/prebuilt-mpr.list
-
-
-sudo apt update
-sudo apt install tree default-jre liblog4j2-java cmake numactl tmux
-
-cargo install just
-
-curl -fsSL https://chatgpt.com/codex/install.sh | sh
+(
+  flock -x 9
+  bash scripts/load_datasets.sh --local-only
+  ./download.sh skitters topcats gplus uspatent
+  ./download.sh epinions google amazon
+) 9<"$DATASET_DIR"
