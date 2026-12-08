@@ -2,9 +2,9 @@
 
 These measurements cover **Free Join logical plans lowered to SQL**, without COLT or a native multiway operator. Planning used hand-selected structures and no EXPLAIN estimates or degree statistics. Execution included the required deduplication, prefix construction, prejoins, and COUNT.
 
-This directory retains SQL, timings, plots, and validation records from the earlier hand-selected plan experiment. Raw timing records and `source_snapshot/` preserve the paths and source code used for those measurements; `test_5cycle/free_join/` is a historical path. The current [Free Join generator](../../../freejoin/README.md) accepts Datalog and outputs SQL for execution through `run_sql.py`. It no longer provides separate benchmark or plotting entry points.
+This directory retains SQL, timings, plots, and validation records from the earlier hand-selected plan experiment. Raw timing records and `source_snapshot/` preserve the paths and source code used for those measurements; `test_5cycle/free_join/` is a historical path. The current [Free Join generator](../../../planners/freejoin/README.md) accepts Datalog and outputs SQL for execution through `engine/run_sql.py`. It no longer provides separate benchmark or plotting entry points.
 
-Inputs match `test_5cycle/upstream_results`: the full Amazon graph has 3,387,388 edges, and the BerkStan subgraph induced by a 30% node sample has 690,966 edges. Input metadata and hashes are recorded in [results.json](results.json). The databases remain unchanged under `/data/wcoj_by_sql/flowlog_sql/`.
+The [upstream workload](../../../benchmarks/test_5cycle/upstream_results/README.md) used the same inputs. The full Amazon graph has 3,387,388 edges, and the BerkStan subgraph induced by a 30% node sample has 690,966 edges. Input metadata and hashes are recorded in [results.json](results.json). The databases remain unchanged under `/data/wcoj_by_sql/flowlog_sql/`.
 
 Settings: DuckDB 1.3.0, 64 threads, 220GB, spilling disabled, and no explicit ANALYZE. Each SQL plan had one warmup and three timed runs, shuffled with a fixed seed. Every execution used a fresh read-only connection. Timing excluded input loading, connection startup, and SQL generation, but included SQL parsing, SET/RESET, all SQL preprocessing, and COUNT. Values below are median execution times in seconds.
 

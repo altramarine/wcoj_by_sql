@@ -1,12 +1,66 @@
 # README
 
-To use:
+Run these commands from the repository root.
 
-```
+```bash
 uv sync
-
-run.sh
+./scripts/run.sh
 ```
+
+## Generate a SQL plan
+
+Use `python main.py --planner NAME` to select a plan generator. The Datalog
+planners read from stdin unless given a query argument or file. The default SQL
+destination is stdout. Run a SQL file with `python engine/run_sql.py` for
+DuckDB or `python engine/run_umbra.py` for Umbra.
+
+```bash
+uv run python main.py --help
+uv run python main.py --planner freejoin < queries/3cycle.sql > /tmp/freejoin.sql
+uv run python main.py --planner random-binary --seed 719 < queries/3cycle.sql
+uv run python main.py --planner split
+```
+
+| Planner | Input and options |
+| --- | --- |
+| `split` | Datalog followed by interactive split choices. |
+| `random-split`, `random-binary` | Datalog with optional `--seed`, `--query-file`, and `--relation-tables`. |
+| `freejoin`, `leftdeep-semijoin` | Datalog in the intended body order. |
+| `binary`, `semijoined-binary` | Datalog and `--statistics` with base Lp norms JSON. Use `--explain` to save the chosen plan. |
+| `wcoj` | Datalog and the WCOJ and baseline SQL output paths used by `scripts/run.sh`. |
+| `pipeline-split` | An existing binary plan JSON. Use `--list` to inspect windows and `--split` to choose them. |
+| `flowlog` | A FlowLog source path and SQL output path. Use `--layout` to choose the [SQL backend](datalog_to_sql/). |
+
+Add `--help` after the planner name to see its options. You can also run the
+dispatcher with `python -m planners`.
+
+`main.py` reads the input and calls the parser for the selected format. For
+Datalog queries, it passes the parsed relations and any output columns to the
+planner in `planners/`. The shared Datalog parser lives in `query_parser/`.
+Import the Free Join API with
+`from planners.freejoin.generator import compile_datalog`.
+The [binary join planners](planners/binary_joins/README.md) use
+[LpBound statistics and bounds](cardinality/lpbound/README.md). Rewrites of
+existing pipeline plans live in `rewrites/pipeline_split/`. Shell utilities such as `run.sh` and
+`load_datasets.sh` live in `scripts/`.
+
+## Tests and benchmarks
+
+Run the unit and DuckDB integration tests from the repository root.
+
+```bash
+uv run python -m unittest discover -s tests -t .
+uv run python -m tests.validation.pipeline_split --output /tmp/pipeline-validation.json
+```
+
+The tests that require upstream LpBound use the checkout and OR-Tools settings
+in the [LpBound guide](cardinality/lpbound/README.md). The FlowLog validator
+and experiment commands are documented in the [FlowLog guide](benchmarks/test_5cycle/README.md).
+Benchmark scripts live in `benchmarks/`. The existing SQL workloads, reports,
+and provenance files are stored alongside their historical runs.
+
+Run the LP diagnostics with `python -m cardinality.lpbound.diagnostics` and the
+complete LP example with `python -m cardinality.lpbound.print_lp`.
 
 ## Paper datasets
 
@@ -16,18 +70,18 @@ using the filesystem UUID. Without an entry, setup tries `/dev/nvme0n1`.
 Set `DATA_DEVICE` if the existing filesystem is on another device or partition.
 Initialize a confirmed new disk separately before running setup.
 
-`setup.sh` calls `load_datasets.sh` to copy existing files from the repository's
+`setup.sh` calls `scripts/load_datasets.sh` to copy existing files from the repository's
 `datasets/` directory and download any missing datasets among all ten supported
 datasets (including Twitter-2010). To run this step separately:
 
 ```bash
-bash load_datasets.sh
+bash scripts/load_datasets.sh
 ```
 
 To copy only existing local CSVs and archives without downloading:
 
 ```bash
-bash load_datasets.sh --local-only
+bash scripts/load_datasets.sh --local-only
 ```
 
 The default destination is `/data/wcoj_by_sql/datasets`. Set `DATASET_DIR` to
@@ -62,53 +116,51 @@ Run `./download.sh --help` for the accepted names and output-directory option.
 
 ## Robustness tests and plots
 
-The [hand-selected FlowLog SQL rewrites](test_5cycle/README.md) translate all 80
+The [hand-selected FlowLog SQL rewrites](benchmarks/test_5cycle/README.md) translate all 80
 plans in `Partitioned-Join-Flowlog/robustness/hand_selected_split`, preserving
 multi-stage splits, projection filters, shared producers, and set semantics.
 The default backend uses an ordered WITH closure, disables join reordering and
 build/probe swapping, materializes shared producers, and streams the final count.
 Generated SQL runs against the same `R(col0,col1)` input used by the existing runner.
-The [upstream workload results](test_5cycle/upstream_results/README.md) replay
+The [upstream workload results](benchmarks/test_5cycle/upstream_results/README.md) replay
 the original hand-plan configuration on full Amazon and sampled BerkStan,
 including plan distributions, default DuckDB controls and count validation.
 
-The [Free Join SQL generator](freejoin/README.md) reads Datalog from stdin,
+The [Free Join SQL generator](planners/freejoin/README.md) reads Datalog from stdin,
 uses the atom order in the input, and writes SQL to stdout. Run the SQL with the
 existing runner:
 
 ```bash
-.venv/bin/python make_freejoin_plan.py < queries/3cycle.sql > /tmp/freejoin.sql
-.venv/bin/python run_sql.py /tmp/freejoin.sql --dataset amazon --timeout 60
+.venv/bin/python main.py --planner freejoin < queries/3cycle.sql > /tmp/freejoin.sql
+.venv/bin/python engine/run_sql.py /tmp/freejoin.sql --dataset amazon --timeout 60
 ```
 
-The [left-deep semijoin generator](leftdeep_semijoin/README.md) lives in
-`leftdeep_semijoin/` and uses the same Datalog input. It follows FlowLog's
+The [left-deep semijoin generator](planners/leftdeep_semijoin/README.md) uses
+the same Datalog input. It follows FlowLog's
 positive semijoin folding rules before the first join and after every join,
 preserving the body order of the remaining joins.
 
 ```bash
-.venv/bin/python -m leftdeep_semijoin < queries/3cycle.sql > /tmp/leftdeep.sql
-.venv/bin/python run_sql.py /tmp/leftdeep.sql --dataset amazon --timeout 60
+.venv/bin/python main.py --planner leftdeep-semijoin < queries/3cycle.sql > /tmp/leftdeep.sql
+.venv/bin/python engine/run_sql.py /tmp/leftdeep.sql --dataset amazon --timeout 60
 ```
 
-Both generators share [ordered Datalog parsing](datalog_query.py), emit an
-ordered WITH closure, and leave execution to `run_sql.py`. Their implementations
-and documentation live in separate packages; root-level scripts are thin entry
-points.
+Both generators share [ordered Datalog parsing](query_parser/), emit an
+ordered WITH closure, and leave execution to `engine/run_sql.py`.
 
-The [binary planner](binary_plan/README.md) uses exact subset DP and base degree
+The [binary planner](planners/binary_joins/binary_plan/README.md) uses exact subset DP and base degree
 norms, using each original atom occurrence once. The separate
-[semijoined binary planner](semijoined_binary_plan/README.md) jointly searches
+[semijoined binary planner](planners/binary_joins/semijoined_binary_plan/README.md) jointly searches
 joins, variable projections and additional semijoins. It charges each helper's
 construction and execution independently, with no shared materialized results.
-Both use [shared LpBound services](lpbound_plan/README.md), emit SQL separately
+Both use [LpBound](cardinality/lpbound/README.md), emit SQL separately
 from execution, and choose build directions from LP bounds without profiling or
 historical intermediate cardinalities.
 
 Run robustness plans with a 15-minute timeout per query:
 
 ```bash
-./run_robustness_test.sh \
+./scripts/run_robustness_test.sh \
   -d skitters \
   -t 900 \
   -o robustness-test/results-skitters-15min.tsv
@@ -118,7 +170,7 @@ Multiple datasets can be supplied with spaces, commas, or repeated `-d`
 arguments. Without `-o`, each dataset is written to its own result file:
 
 ```bash
-./run_robustness_test.sh -d "skitters,epinions,amazon" -t 900
+./scripts/run_robustness_test.sh -d "skitters,epinions,amazon" -t 900
 ```
 
 The regular result format is:
@@ -131,7 +183,7 @@ Run the normal SQL queries in `queries/normal` as baselines. Results for every
 selected dataset are appended to the shared `robustness-test/baseline.tsv`:
 
 ```bash
-./run_robustness_test.sh \
+./scripts/run_robustness_test.sh \
   -b \
   -d "skitters epinions amazon" \
   -t 900
@@ -144,7 +196,7 @@ dataset  query  status  execution_time
 ```
 
 For both formats, `execution_time` is the SQL execution time reported by
-`run_sql.py` as `Execution time: ...s`. It includes all SQL statements in the plan,
+`engine/run_sql.py` as `Execution time: ...s`. It includes all SQL statements in the plan,
 including degree computation and intermediate materialization, and excludes
 process startup and dataset loading. Failed runs have `NA` as their execution
 time; a `NORMAL` run without a reported query time is recorded as `ERROR`.
@@ -205,8 +257,7 @@ disconnected binary plans containing `CROSS JOIN`.
 
 ## Split plans
 
-The [split-plan package](split_plan/README.md) contains the interactive split
+The [split-plan package](planners/split_plan/README.md) contains the interactive split
 planner, random-plan generator, usage instructions, and SQL examples.
-Run `python -m split_plan` for the interactive generator or
-`python -m split_plan.random_generator` for random plans. Existing script entry
-points remain supported.
+Run `python main.py --planner split` for the interactive generator. Use
+`--planner random-split` or `--planner random-binary` for seeded random plans.

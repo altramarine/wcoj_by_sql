@@ -939,7 +939,7 @@ On full BerkStan, a later forced R6-by-R5/T split was slower: 104.29s versus 97.
 
 ## Four-cycle and robustness queries 2, 3, 4
 
-These numbers are **not** `test_5cycle/5cycle_2/3/4`. In particular robustness `4` is a five-edge four-variable query. All original atom numbers below follow the corresponding SQL; aliases are not renumbered between queries.
+The robustness workload uses its own query IDs. The `5cycle_2`, `5cycle_3`, and `5cycle_4` families belong to the [hand-selected FlowLog benchmark](../benchmarks/test_5cycle/README.md). Robustness `4` is a five-edge four-variable query. The original atom numbers below follow the aliases in each query's SQL.
 
 ```datalog
 // 4cycle
@@ -1462,24 +1462,24 @@ Every family contains the directed cycle `R1(a,b), R2(b,c), R3(c,d), R4(d,e), R5
 
 | Query | Dataset | Original fastest b* | b* seconds | base seconds | Fastest historical split | Split seconds |
 |---|---|---|---:|---:|---|---:|
-| 5cycle | amazon (1) | [b1](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle/b1.sql) | 7.186346 | 1.683068 | [h3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle/h3.sql) | 2.636632 |
-| 5cycle+1edge | amazon (1) | [b3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_1/b3.sql) | 1.636023 | 1.523286 | [h3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_1/h3.sql) | 1.161913 |
-| 5cycle+2edges_disjoint | amazon (1) | [b2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/b2.sql) | 1.872217 | 1.271390 | [h9r](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/h9r.sql) | 1.261763 |
-| 5cycle+2edges_shared | amazon (1) | [b3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/b3.sql) | 2.472249 | 1.051185 | [h3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/h3.sql) | 1.652005 |
-| 5cycle+3edges | amazon (1) | [b5](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_4/b5.sql) | 1.312002 | 2.569069 | [h2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_4/h2.sql) | 1.521449 |
-| 5cycle+4edges | amazon (1) | [b5](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/b5.sql) | 1.193477 | 1.359951 | [h4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/h4.sql) | 1.025263 |
-| 5clique | amazon (1) | [b4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5clique/b4.sql) | 2.273239 | 1.553217 | [h4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5clique/h4.sql) | 2.569721 |
-| 5starfish | amazon (1) | [b3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5starfish/b3.sql) | 3.709582 | no base | [h1](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5starfish/h1.sql) | 3.862831 |
-| 5cycle | berkstan (0.3) | [b1](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle/b1.sql) | 3.205517 | 0.871603 | [h3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle/h3.sql) | 1.687536 |
-| 5cycle+1edge | berkstan (0.3) | [b3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_1/b3.sql) | 1.343509 | 1.629425 | [h3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_1/h3.sql) | 1.239924 |
-| 5cycle+2edges_disjoint | berkstan (0.3) | [b4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/b4.sql) | 3.605545 | 1.234750 | [h9](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/h9.sql) | 0.912690 |
-| 5cycle+2edges_shared | berkstan (0.3) | [b2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/b2.sql) | 2.263199 | 1.313224 | [h2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/h2.sql) | 2.295660 |
-| 5cycle+3edges | berkstan (0.3) | [b5](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_4/b5.sql) | 1.855047 | 4.719862 | [h2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_4/h2.sql) | 2.515578 |
-| 5cycle+4edges | berkstan (0.3) | [b2](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/b2.sql) | 2.755842 | 2.548785 | [h4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/h4.sql) | 1.749873 |
-| 5clique | berkstan (0.3) | [b4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5clique/b4.sql) | 16.784703 | 3.657433 | [h4](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5clique/h4.sql) | 5.443285 |
-| 5starfish | berkstan (0.15) | [b3](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5starfish/b3.sql) | 1.049514 | no base | [h1](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5starfish/h1.sql) | 1.200458 |
+| 5cycle | amazon (1) | [b1](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle/b1.sql) | 7.186346 | 1.683068 | [h3](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle/h3.sql) | 2.636632 |
+| 5cycle+1edge | amazon (1) | [b3](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_1/b3.sql) | 1.636023 | 1.523286 | [h3](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_1/h3.sql) | 1.161913 |
+| 5cycle+2edges_disjoint | amazon (1) | [b2](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_2/b2.sql) | 1.872217 | 1.271390 | [h9r](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_2/h9r.sql) | 1.261763 |
+| 5cycle+2edges_shared | amazon (1) | [b3](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_3/b3.sql) | 2.472249 | 1.051185 | [h3](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_3/h3.sql) | 1.652005 |
+| 5cycle+3edges | amazon (1) | [b5](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_4/b5.sql) | 1.312002 | 2.569069 | [h2](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_4/h2.sql) | 1.521449 |
+| 5cycle+4edges | amazon (1) | [b5](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_5/b5.sql) | 1.193477 | 1.359951 | [h4](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_5/h4.sql) | 1.025263 |
+| 5clique | amazon (1) | [b4](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5clique/b4.sql) | 2.273239 | 1.553217 | [h4](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5clique/h4.sql) | 2.569721 |
+| 5starfish | amazon (1) | [b3](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5starfish/b3.sql) | 3.709582 | no base | [h1](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5starfish/h1.sql) | 3.862831 |
+| 5cycle | berkstan (0.3) | [b1](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle/b1.sql) | 3.205517 | 0.871603 | [h3](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle/h3.sql) | 1.687536 |
+| 5cycle+1edge | berkstan (0.3) | [b3](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_1/b3.sql) | 1.343509 | 1.629425 | [h3](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_1/h3.sql) | 1.239924 |
+| 5cycle+2edges_disjoint | berkstan (0.3) | [b4](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_2/b4.sql) | 3.605545 | 1.234750 | [h9](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_2/h9.sql) | 0.912690 |
+| 5cycle+2edges_shared | berkstan (0.3) | [b2](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_3/b2.sql) | 2.263199 | 1.313224 | [h2](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_3/h2.sql) | 2.295660 |
+| 5cycle+3edges | berkstan (0.3) | [b5](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_4/b5.sql) | 1.855047 | 4.719862 | [h2](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_4/h2.sql) | 2.515578 |
+| 5cycle+4edges | berkstan (0.3) | [b2](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_5/b2.sql) | 2.755842 | 2.548785 | [h4](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_5/h4.sql) | 1.749873 |
+| 5clique | berkstan (0.3) | [b4](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5clique/b4.sql) | 16.784703 | 3.657433 | [h4](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5clique/h4.sql) | 5.443285 |
+| 5starfish | berkstan (0.15) | [b3](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5starfish/b3.sql) | 1.049514 | no base | [h1](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5starfish/h1.sql) | 1.200458 |
 
-Sources: [summary.json](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/summary.json) and [results.jsonl](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/results.jsonl). The old process RSS field is a cumulative high-water mark; it is not treated as an isolated per-plan memory measurement.
+Sources: [summary.json](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/summary.json) and [results.jsonl](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/results.jsonl). The old process RSS field is a cumulative high-water mark; it is not treated as an isolated per-plan memory measurement.
 
 The detailed TopCats sections above cover the five chorded families. The library below also preserves the different historical Amazon/BerkStan winners for all eight queries, including their base plans and every split branch. The three unchorded/clique/starfish families were not extended to full TopCats in that campaign. Each source and executed SQL hash has been checked against its original run record.
 
@@ -1489,7 +1489,7 @@ The detailed TopCats sections above cover the five chorded families. The library
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [5cycle_baseline.dl](/data/Partitioned-Join-Flowlog/robustness/baseline/5cycle_baseline.dl); executed SQL [base.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle/base.sql).
+Source [5cycle_baseline.dl](/data/Partitioned-Join-Flowlog/robustness/baseline/5cycle_baseline.dl); executed SQL [base.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle/base.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -1524,7 +1524,7 @@ Final: COUNT consumes `P2`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [b1.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle/b1.dl); executed SQL [b1.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle/b1.sql).
+Source [b1.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle/b1.dl); executed SQL [b1.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle/b1.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -1559,7 +1559,7 @@ Final: COUNT consumes `P2`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [h3.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle/h3.dl); executed SQL [h3.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle/h3.sql).
+Source [h3.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle/h3.dl); executed SQL [h3.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle/h3.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -1657,7 +1657,7 @@ Final: COUNT consumes `P7`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [5cycle_1_baseline.dl](/data/Partitioned-Join-Flowlog/robustness/baseline/5cycle_1_baseline.dl); executed SQL [base.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_1/base.sql).
+Source [5cycle_1_baseline.dl](/data/Partitioned-Join-Flowlog/robustness/baseline/5cycle_1_baseline.dl); executed SQL [base.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_1/base.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -1707,7 +1707,7 @@ Final: COUNT consumes `P3`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [b3.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_1/b3.dl); executed SQL [b3.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_1/b3.sql).
+Source [b3.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_1/b3.dl); executed SQL [b3.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_1/b3.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -1755,7 +1755,7 @@ Final: COUNT consumes `P3`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [h3.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_1/h3.dl); executed SQL [h3.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_1/h3.sql).
+Source [h3.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_1/h3.dl); executed SQL [h3.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_1/h3.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -1846,7 +1846,7 @@ Final: COUNT consumes `P6`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [5cycle_2_baseline.dl](/data/Partitioned-Join-Flowlog/robustness/baseline/5cycle_2_baseline.dl); executed SQL [base.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/base.sql).
+Source [5cycle_2_baseline.dl](/data/Partitioned-Join-Flowlog/robustness/baseline/5cycle_2_baseline.dl); executed SQL [base.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_2/base.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -1916,7 +1916,7 @@ Final: COUNT consumes `P5`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [b2.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_2/b2.dl); executed SQL [b2.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/b2.sql).
+Source [b2.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_2/b2.dl); executed SQL [b2.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_2/b2.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -1984,7 +1984,7 @@ Final: COUNT consumes `P5`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [9r.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_2/9r.dl); executed SQL [h9r.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/h9r.sql).
+Source [9r.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_2/9r.dl); executed SQL [h9r.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_2/h9r.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -2088,7 +2088,7 @@ Final: COUNT consumes `P7`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [b4.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_2/b4.dl); executed SQL [b4.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/b4.sql).
+Source [b4.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_2/b4.dl); executed SQL [b4.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_2/b4.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -2160,7 +2160,7 @@ Final: COUNT consumes `P5`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [9.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_2/9.dl); executed SQL [h9.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_2/h9.sql).
+Source [9.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_2/9.dl); executed SQL [h9.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_2/h9.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -2259,7 +2259,7 @@ Final: COUNT consumes `P6`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [5cycle_3_baseline.dl](/data/Partitioned-Join-Flowlog/robustness/baseline/5cycle_3_baseline.dl); executed SQL [base.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/base.sql).
+Source [5cycle_3_baseline.dl](/data/Partitioned-Join-Flowlog/robustness/baseline/5cycle_3_baseline.dl); executed SQL [base.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_3/base.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -2322,7 +2322,7 @@ Final: COUNT consumes `P4`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [b3.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_3/b3.dl); executed SQL [b3.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/b3.sql).
+Source [b3.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_3/b3.dl); executed SQL [b3.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_3/b3.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -2407,7 +2407,7 @@ Final: COUNT consumes `P6`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [h3.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_3/h3.dl); executed SQL [h3.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/h3.sql).
+Source [h3.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_3/h3.dl); executed SQL [h3.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_3/h3.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -2539,7 +2539,7 @@ Final: COUNT consumes `P9`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [b2.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_3/b2.dl); executed SQL [b2.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/b2.sql).
+Source [b2.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_3/b2.dl); executed SQL [b2.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_3/b2.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -2589,7 +2589,7 @@ Final: COUNT consumes `P3`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [h2.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_3/h2.dl); executed SQL [h2.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_3/h2.sql).
+Source [h2.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_3/h2.dl); executed SQL [h2.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_3/h2.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -2798,7 +2798,7 @@ Final: COUNT consumes `P14`. Degree-attachment joins are shown in the routing de
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [5cycle_4_baseline.dl](/data/Partitioned-Join-Flowlog/robustness/baseline/5cycle_4_baseline.dl); executed SQL [base.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_4/base.sql).
+Source [5cycle_4_baseline.dl](/data/Partitioned-Join-Flowlog/robustness/baseline/5cycle_4_baseline.dl); executed SQL [base.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_4/base.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -2876,7 +2876,7 @@ Final: COUNT consumes `P5`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [b5.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_4/b5.dl); executed SQL [b5.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_4/b5.sql).
+Source [b5.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_4/b5.dl); executed SQL [b5.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_4/b5.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -2935,7 +2935,7 @@ Final: COUNT consumes `P4`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [h2.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_4/h2.dl); executed SQL [h2.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_4/h2.sql).
+Source [h2.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_4/h2.dl); executed SQL [h2.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_4/h2.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -3026,7 +3026,7 @@ Final: COUNT consumes `P6`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [5cycle_5_baseline.dl](/data/Partitioned-Join-Flowlog/robustness/baseline/5cycle_5_baseline.dl); executed SQL [base.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/base.sql).
+Source [5cycle_5_baseline.dl](/data/Partitioned-Join-Flowlog/robustness/baseline/5cycle_5_baseline.dl); executed SQL [base.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_5/base.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -3107,7 +3107,7 @@ Final: COUNT consumes `P6`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [b5.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_5/b5.dl); executed SQL [b5.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/b5.sql).
+Source [b5.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_5/b5.dl); executed SQL [b5.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_5/b5.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -3153,7 +3153,7 @@ Final: COUNT consumes `P3`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [h4.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_5/h4.dl); executed SQL [h4.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/h4.sql).
+Source [h4.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_5/h4.dl); executed SQL [h4.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_5/h4.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -3242,7 +3242,7 @@ Final: COUNT consumes `P6`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [b2.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_5/b2.dl); executed SQL [b2.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5cycle_5/b2.sql).
+Source [b2.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5cycle_5/b2.dl); executed SQL [b2.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5cycle_5/b2.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -3342,7 +3342,7 @@ Final: COUNT consumes `P7`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [5clique_baseline.dl](/data/Partitioned-Join-Flowlog/robustness/baseline/5clique_baseline.dl); executed SQL [base.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5clique/base.sql).
+Source [5clique_baseline.dl](/data/Partitioned-Join-Flowlog/robustness/baseline/5clique_baseline.dl); executed SQL [base.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5clique/base.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -3425,7 +3425,7 @@ Final: COUNT consumes `P6`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [b4.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5clique/b4.dl); executed SQL [b4.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5clique/b4.sql).
+Source [b4.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5clique/b4.dl); executed SQL [b4.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5clique/b4.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -3493,7 +3493,7 @@ Final: COUNT consumes `P5`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [h4.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5clique/h4.dl); executed SQL [h4.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5clique/h4.sql).
+Source [h4.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5clique/h4.dl); executed SQL [h4.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5clique/h4.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -3622,7 +3622,7 @@ Final: COUNT consumes `P8`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [b3.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5starfish/b3.dl); executed SQL [b3.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5starfish/b3.sql).
+Source [b3.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5starfish/b3.dl); executed SQL [b3.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5starfish/b3.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|
@@ -3670,7 +3670,7 @@ Final: COUNT consumes `P3`. Degree-attachment joins are shown in the routing def
 
 Named definitions below use native predicate-local variables. A call such as P2(d,e,a) retains that exact argument permutation; it is not an unrestricted table merge. `E(x,y)` is the historical physical Arc edge set. Each complete multi-rule producer shows all of its branches; named definitions make the actual producer DAG finite.
 
-Source [h1.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5starfish/h1.dl); executed SQL [h1.sql](/users/yp_wei/wcoj_by_sql/test_5cycle/upstream_results/sql/5starfish/h1.sql).
+Source [h1.dl](/data/Partitioned-Join-Flowlog/robustness/hand_selected_split/5starfish/h1.dl); executed SQL [h1.sql](/users/yp_wei/wcoj_by_sql/benchmarks/test_5cycle/upstream_results/sql/5starfish/h1.sql).
 
 | Name | Original predicate | Hint |
 |---|---|---|

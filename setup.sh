@@ -28,7 +28,7 @@ if ! mountpoint -q /data; then
 fi
 sudo chmod 777 /data
 
-bash "$REPO_DIR/load_datasets.sh"
+bash "$REPO_DIR/scripts/load_datasets.sh"
 
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
