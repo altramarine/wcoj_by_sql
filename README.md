@@ -13,6 +13,7 @@ Use `python main.py --planner NAME` to select a plan generator. The Datalog
 planners read from stdin unless given a query argument or file. The default SQL
 destination is stdout. Run a SQL file with `python engine/run_sql.py` for
 DuckDB or `python engine/run_umbra.py` for Umbra.
+The [planner guide](planners/README.md) explains how each option builds its plan.
 
 ```bash
 uv run python main.py --help
