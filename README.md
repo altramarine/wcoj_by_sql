@@ -65,11 +65,13 @@ complete LP example with `python -m cardinality.lpbound.print_lp`.
 
 ## Paper datasets
 
-`setup.sh` reuses an active `/data` mount or mounts it using `/etc/fstab`.
-For automatic mounting after reboot, add an `/etc/fstab` entry for `/data`
-using the filesystem UUID. Without an entry, setup tries `/dev/nvme0n1`.
-Set `DATA_DEVICE` if the existing filesystem is on another device or partition.
-Initialize a confirmed new disk separately before running setup.
+`setup.sh` requires `/data` to be on a writable NVMe disk with a capacity
+strictly greater than 800 GB. It checks an existing mount or `/etc/fstab`
+entry against that requirement. Without an entry, it mounts the sole
+unmounted filesystem it finds on eligible disks. If several are available,
+select one by adding a `/data` entry by filesystem UUID in `/etc/fstab`.
+That entry also enables automatic mounting after reboot. Initialize a blank
+disk separately, and migrate files out of an unmounted `/data` before setup.
 
 `setup.sh` calls `scripts/load_datasets.sh` to copy existing files from the repository's
 `datasets/` directory and download any missing datasets among all ten supported
